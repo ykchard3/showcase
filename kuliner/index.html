@@ -40,6 +40,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -50,6 +51,10 @@
       padding-bottom: 5.5rem;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
     }
 
     h1, h2, h3, h4 {
@@ -133,12 +138,16 @@
       align-items: center;
       gap: 0.5rem;
       box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .nav-cart-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.5);
+    }
+
+    .nav-cart-btn:active {
+      transform: scale(0.96);
     }
 
     .cart-badge {
@@ -273,13 +282,17 @@
       cursor: pointer;
       font-size: 0.96rem;
       box-shadow: 0 12px 28px rgba(245, 158, 11, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.5);
+      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.52);
       filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
     }
 
     .btn-secondary {
@@ -296,13 +309,18 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(8px);
       font-size: 0.95rem;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .btn-secondary:hover {
       background: rgba(255, 255, 255, 0.15);
       border-color: rgba(245, 158, 11, 0.5);
       transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
     }
 
     /* 3D Elevated Hero Visual Card */
@@ -443,12 +461,12 @@
       align-items: flex-start;
       gap: 0.9rem;
       box-shadow: 0 16px 36px rgba(20, 17, 15, 0.1);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .feature-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 42px rgba(20, 17, 15, 0.14);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(20, 17, 15, 0.16);
     }
 
     .feature-icon {
@@ -531,12 +549,18 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .filter-btn:hover {
       border-color: var(--primary);
       color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.16);
+    }
+
+    .filter-btn:active {
+      transform: scale(0.96);
     }
 
     .filter-btn.active {
@@ -562,12 +586,12 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 8px 24px rgba(28, 25, 23, 0.04);
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
     }
 
     .product-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(28, 25, 23, 0.11);
+      box-shadow: 0 22px 44px rgba(28, 25, 23, 0.14);
       border-color: rgba(234, 88, 12, 0.35);
     }
 
@@ -670,14 +694,19 @@
       padding: 0.55rem 1rem;
       border-radius: 11px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .btn-add:hover {
       background: linear-gradient(135deg, var(--gold), var(--primary));
       color: #14110F;
       border-color: transparent;
-      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.25);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.3);
+    }
+
+    .btn-add:active {
+      transform: scale(0.96);
     }
 
     .qty-control {
@@ -700,11 +729,17 @@
       border-radius: 8px;
       cursor: pointer;
       font-size: 0.95rem;
-      transition: background 0.15s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .qty-btn:hover {
       background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.3);
+    }
+
+    .qty-btn:active {
+      transform: scale(0.96);
     }
 
     .qty-num {
@@ -827,12 +862,16 @@
       justify-content: center;
       gap: 0.55rem;
       box-shadow: 0 12px 26px rgba(22, 163, 74, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .btn-wa-order:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(22, 163, 74, 0.38);
+      box-shadow: 0 16px 34px rgba(22, 163, 74, 0.42);
+    }
+
+    .btn-wa-order:active {
+      transform: scale(0.96);
     }
 
     /* Floating Cart Bar */
@@ -856,6 +895,16 @@
       z-index: 99;
       text-decoration: none;
       font-size: 0.94rem;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .floating-cart:hover {
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 20px 40px rgba(245, 158, 11, 0.28);
+    }
+
+    .floating-cart:active {
+      transform: translateX(-50%) scale(0.96);
     }
 
     .floating-cart strong {
@@ -894,6 +943,116 @@
         padding: 1.4rem;
       }
     }
+
+    /* Skeleton Shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #f3e8dc 25%, #fff7ee 50%, #f3e8dc 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.35s infinite linear;
+    }
+
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skeleton-visual {
+      height: 155px;
+      width: 100%;
+    }
+
+    .skeleton-body {
+      padding: 1.3rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      border-radius: 8px;
+    }
+
+    .skeleton-line--title { width: 72%; height: 18px; }
+    .skeleton-line--sub { width: 42%; height: 12px; }
+    .skeleton-line--desc { width: 100%; }
+    .skeleton-line--short { width: 65%; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal,
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .nav-cart-btn,
+      .btn-primary,
+      .btn-secondary,
+      .feature-card,
+      .filter-btn,
+      .product-card,
+      .btn-add,
+      .qty-btn,
+      .btn-wa-order,
+      .floating-cart {
+        transition: none;
+      }
+
+      .nav-cart-btn:hover,
+      .nav-cart-btn:active,
+      .btn-primary:hover,
+      .btn-primary:active,
+      .btn-secondary:hover,
+      .btn-secondary:active,
+      .feature-card:hover,
+      .filter-btn:hover,
+      .filter-btn:active,
+      .product-card:hover,
+      .btn-add:hover,
+      .btn-add:active,
+      .qty-btn:hover,
+      .qty-btn:active,
+      .btn-wa-order:hover,
+      .btn-wa-order:active {
+        transform: none;
+      }
+
+      .floating-cart:hover,
+      .floating-cart:active {
+        transform: translateX(-50%);
+      }
+
+      .skeleton-shimmer {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -922,7 +1081,7 @@
       <div class="hero-decor hero-decor--dots" aria-hidden="true"></div>
 
       <section class="hero">
-        <div>
+        <div class="reveal">
           <span class="pill">🔥 100% Renyah &amp; Bumbu Melimpah</span>
           <h1>
             Camilan <span class="highlight">Renyah &amp; Bumbu Melimpah</span> untuk Teman Santai.
@@ -936,7 +1095,7 @@
           </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual reveal" data-stagger="1">
           <div class="hero-glow-orb" aria-hidden="true"></div>
           <div class="promo-card">
             <div class="pouch-showcase">
@@ -963,21 +1122,21 @@
     <!-- Strip 3 Keunggulan Produk -->
     <div class="features-strip">
       <div class="features-grid">
-        <div class="feature-card">
+        <div class="feature-card reveal" data-stagger="0">
           <div class="feature-icon" aria-hidden="true">🛡️</div>
           <div>
             <h4>Renyah Tahan Lama</h4>
             <p>Kemasan standing pouch tebal berklip rapat, aman disimpan dan tetap garing.</p>
           </div>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal" data-stagger="1">
           <div class="feature-icon" aria-hidden="true">🌿</div>
           <div>
             <h4>Bumbu Racikan Asli</h4>
             <p>Cabai asli, daun jeruk segar, dan rempah melimpah tanpa pengawet buatan.</p>
           </div>
         </div>
-        <div class="feature-card">
+        <div class="feature-card reveal" data-stagger="2">
           <div class="feature-icon" aria-hidden="true">🚚</div>
           <div>
             <h4>Siap Kirim &amp; COD</h4>
@@ -989,7 +1148,7 @@
 
     <!-- Katalog -->
     <section id="katalog" class="page-section">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div>
           <span class="sec-eyebrow">Pilihan Favorit</span>
           <h2>Katalog Menu &amp; Camilan</h2>
@@ -1009,7 +1168,7 @@
 
     <!-- Keranjang & Checkout -->
     <section id="keranjang" class="page-section">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div>
           <span class="sec-eyebrow">Checkout Cepat</span>
           <h2>Keranjang &amp; Konfirmasi Pesanan</h2>
@@ -1017,10 +1176,10 @@
         </div>
       </div>
 
-      <div class="checkout-grid">
+      <div class="checkout-grid" data-lenis-prevent style="overscroll-behavior: contain;">
         <div>
           <h3 class="checkout-panel-title">Daftar Item Dipilih</h3>
-          <div class="cart-list" id="cartList">
+          <div class="cart-list" id="cartList" data-lenis-prevent style="overscroll-behavior: contain;">
             <div class="cart-empty">Keranjang masih kosong. Silakan pilih camilan di katalog atas.</div>
           </div>
           <div class="total-bar">
@@ -1062,6 +1221,7 @@
     <p><strong>DapurKriuk Nusantara</strong> — Buka Setiap Hari 09.00 – 21.00 WIB</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script>
     // Ganti dengan nomor WhatsApp pemilik usaha (format 628...)
     const NOMOR_WA = '6281234567890';
@@ -1137,6 +1297,7 @@
 
     const cart = {};
     let currentFilter = 'semua';
+    let filterTimer = null;
 
     const productGrid = document.getElementById('productGrid');
     const cartList = document.getElementById('cartList');
@@ -1144,6 +1305,7 @@
     const navCountEl = document.getElementById('navCount');
     const floatingCart = document.getElementById('floatingCart');
     const floatingText = document.getElementById('floatingText');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function formatRupiah(num) {
       return 'Rp ' + num.toLocaleString('id-ID');
@@ -1156,16 +1318,30 @@
       } else {
         cart[id] = nextQty;
       }
-      renderProducts();
+      renderProducts(true);
       renderCart();
     }
 
-    function renderProducts() {
+    function renderSkeletons(count = 3) {
+      productGrid.innerHTML = Array.from({ length: count }, () => `
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="skeleton-visual skeleton-shimmer"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line skeleton-line--title skeleton-shimmer"></div>
+            <div class="skeleton-line skeleton-line--sub skeleton-shimmer"></div>
+            <div class="skeleton-line skeleton-line--desc skeleton-shimmer"></div>
+            <div class="skeleton-line skeleton-line--short skeleton-shimmer"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderProducts(immediateVisible = false) {
       const filtered = currentFilter === 'semua'
         ? products
         : products.filter((p) => p.category === currentFilter);
 
-      productGrid.innerHTML = filtered.map((item) => {
+      productGrid.innerHTML = filtered.map((item, idx) => {
         const qty = cart[item.id] || 0;
         const actionHTML = qty === 0
           ? `<button class="btn-add" onclick="updateQty(${item.id}, 1)">+ Keranjang</button>`
@@ -1176,7 +1352,7 @@
             </div>`;
 
         return `
-          <div class="product-card">
+          <div class="product-card reveal${immediateVisible ? ' is-visible' : ''}" data-stagger="${idx}">
             <div class="product-visual" style="background: ${item.bg};">
               <span class="product-tag">${item.badge}</span>
               <span class="product-visual-icon">${item.icon}</span>
@@ -1195,6 +1371,10 @@
           </div>
         `;
       }).join('');
+
+      if (!immediateVisible) {
+        observeReveals(productGrid.querySelectorAll('.reveal'));
+      }
     }
 
     function renderCart() {
@@ -1237,7 +1417,18 @@
       document.querySelectorAll('.filter-btn').forEach((btn) => btn.classList.remove('active'));
       e.target.classList.add('active');
       currentFilter = e.target.dataset.filter;
-      renderProducts();
+      clearTimeout(filterTimer);
+      if (prefersReducedMotion) {
+        renderProducts(true);
+        return;
+      }
+      const expectedCount = currentFilter === 'semua'
+        ? products.length
+        : products.filter((p) => p.category === currentFilter).length;
+      renderSkeletons(Math.max(1, expectedCount));
+      filterTimer = setTimeout(() => {
+        renderProducts(true);
+      }, 300);
     });
 
     document.getElementById('btnCheckoutWA').addEventListener('click', () => {
@@ -1270,7 +1461,62 @@
       window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`, '_blank');
     });
 
+    // Smooth Scroll (Lenis)
+    if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
+      const lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -76 });
+          }
+        });
+      });
+    }
+
+    // Scroll Reveal (IntersectionObserver)
+    const revealObserver = (!prefersReducedMotion && 'IntersectionObserver' in window)
+      ? new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        )
+      : null;
+
+    function observeReveals(elements) {
+      elements.forEach((el) => {
+        if (!revealObserver) {
+          el.classList.add('is-visible');
+          return;
+        }
+        if (el.dataset.stagger !== undefined) {
+          el.style.transitionDelay = `${Number(el.dataset.stagger) * 70}ms`;
+        }
+        revealObserver.observe(el);
+      });
+    }
+
     renderProducts();
+    observeReveals(document.querySelectorAll('.reveal'));
   </script>
 </body>
 </html>

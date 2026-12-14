@@ -37,6 +37,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -46,6 +47,10 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
     }
 
     a {
@@ -140,12 +145,18 @@
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid var(--border-accent);
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .nav__cta:hover {
       background: var(--accent);
       color: #0b1120;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.45);
+    }
+
+    .nav__cta:active {
+      transform: scale(0.96);
     }
 
     /* Buttons */
@@ -158,7 +169,7 @@
       border-radius: 12px;
       font-weight: 700;
       font-size: 0.95rem;
-      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
       text-align: center;
       width: 100%;
@@ -173,6 +184,11 @@
     .btn--primary:hover {
       background: var(--accent-hover);
       transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(245, 158, 11, 0.55);
+    }
+
+    .btn--primary:active {
+      transform: scale(0.96);
     }
 
     .btn--outline {
@@ -185,6 +201,11 @@
       background: rgba(255, 255, 255, 0.07);
       border-color: rgba(255, 255, 255, 0.2);
       transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(255, 255, 255, 0.14);
+    }
+
+    .btn--outline:active {
+      transform: scale(0.96);
     }
 
     /* Hero */
@@ -302,13 +323,14 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       border-color: var(--border-accent);
       background: var(--surface-hover);
+      box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.55);
     }
 
     .card__preview {
@@ -405,12 +427,18 @@
       color: var(--accent);
       font-weight: 700;
       font-size: 0.92rem;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .card__btn:hover {
       background: var(--accent);
       color: #0b1120;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(245, 158, 11, 0.45);
+    }
+
+    .card__btn:active {
+      transform: scale(0.96);
     }
 
     /* Footer & Contact CTA */
@@ -493,6 +521,65 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
+
+    /* Skeleton Shimmer & Scroll Reveal */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.04) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal,
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .btn,
+      .nav__cta,
+      .card,
+      .card__btn {
+        transition: none;
+      }
+
+      .btn:hover,
+      .btn:active,
+      .nav__cta:hover,
+      .nav__cta:active,
+      .card:hover,
+      .card__btn:hover,
+      .card__btn:active {
+        transform: none;
+      }
+
+      .skeleton-shimmer {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -524,7 +611,7 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="hero__content">
+        <div class="hero__content reveal">
           <div class="badge">
             <span>&#9889;</span> Jasa Pembuatan Website &amp; Landing Page Cepat
           </div>
@@ -580,7 +667,7 @@
     <!-- Showcase Section -->
     <section id="showcase" class="showcase">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-head__eyebrow">Katalog Demo</p>
           <h2 class="section-head__title">Contoh Demo Website Siap Pakai</h2>
           <p class="section-head__desc">
@@ -590,7 +677,7 @@
 
         <div class="cards-grid">
           <!-- Kartu 1 -->
-          <article class="card">
+          <article class="card reveal" data-stagger="0">
             <div class="card__preview card__preview--nescafe">
               <span class="card__tag">Produk &amp; Minuman</span>
               <div class="card__preview-meta">
@@ -622,7 +709,7 @@
           </article>
 
           <!-- Kartu 2 -->
-          <article class="card">
+          <article class="card reveal" data-stagger="1">
             <div class="card__preview card__preview--jahit">
               <span class="card__tag">Jasa &amp; Konveksi</span>
               <div class="card__preview-meta">
@@ -654,7 +741,7 @@
           </article>
 
           <!-- Kartu 3 -->
-          <article class="card">
+          <article class="card reveal" data-stagger="2">
             <div class="card__preview card__preview--kuliner">
               <span class="card__tag">Kuliner UMKM</span>
               <div class="card__preview-meta">
@@ -689,7 +776,7 @@
     <!-- Contact CTA -->
     <section id="kontak" class="contact-cta">
       <div class="container">
-        <div class="cta-box">
+        <div class="cta-box reveal">
           <h2 class="cta-box__title">Butuh Website Serupa untuk Usaha Anda?</h2>
           <p class="cta-box__desc">
             Diskusikan kebutuhan website atau landing page bisnis Anda sekarang. Konsultasi gratis dan pengerjaan cepat.
@@ -712,5 +799,62 @@
       <p>&copy; 2026 Katalog Demo Website &mdash; Jasa Pembuatan Website &amp; Landing Page UMKM.</p>
     </div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Smooth Scroll (Lenis)
+    let lenis = null;
+    if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -76 });
+          }
+        });
+      });
+    }
+
+    // Scroll Reveal (IntersectionObserver)
+    const revealEls = document.querySelectorAll('.reveal');
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      revealEls.forEach((el) => {
+        if (el.dataset.stagger !== undefined) {
+          el.style.transitionDelay = `${Number(el.dataset.stagger) * 70}ms`;
+        }
+        revealObserver.observe(el);
+      });
+    }
+  </script>
 </body>
 </html>

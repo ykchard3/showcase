@@ -129,7 +129,8 @@
             <div class="can-halo can-halo--ice"></div>
             <div class="can-ring"></div>
 
-            <div class="can-3d-mount" id="can3dMount" aria-label="Model 3D interaktif kaleng NESCAFÉ Ice Black"></div>
+            <div class="can-3d-mount" id="can3dMount" data-lenis-prevent aria-label="Model 3D interaktif kaleng NESCAFÉ Ice Black"></div>
+            <div class="can-shimmer skeleton-shimmer" aria-hidden="true"></div>
 
             <img
               src="assets/can-cutout.png"
@@ -351,21 +352,21 @@
           </p>
 
           <div class="craft-steps">
-            <div class="craft-step">
+            <div class="craft-step" data-reveal data-stagger="0">
               <span class="craft-step__num">01</span>
               <div>
                 <h4>Seleksi &amp; Roasting Terukur</h4>
                 <p>Menghasilkan warna cokelat-hitam pekat khas biji kopi panggang dengan aroma yang tahan lama.</p>
               </div>
             </div>
-            <div class="craft-step">
+            <div class="craft-step" data-reveal data-stagger="1">
               <span class="craft-step__num">02</span>
               <div>
                 <h4>Kaleng Aluminium Cepat Dingin</h4>
                 <p>Material aluminium (alu) menghantarkan dingin kulkas lebih cepat dan menjaga kesegaran rasa.</p>
               </div>
             </div>
-            <div class="craft-step">
+            <div class="craft-step" data-reveal data-stagger="2">
               <span class="craft-step__num">03</span>
               <div>
                 <h4>Siap Diteguk Kapan Saja</h4>
@@ -450,7 +451,7 @@
         </div>
 
         <div class="pack-grid">
-          <article class="pack-card" data-reveal>
+          <article class="pack-card" data-reveal data-stagger="0">
             <div class="pack-card__tag">Coba Sekarang</div>
             <h3>Single Can</h3>
             <p class="pack-card__sub">1 × 220 ml Kaleng Aluminium</p>
@@ -470,7 +471,7 @@
             </button>
           </article>
 
-          <article class="pack-card pack-card--featured" data-reveal>
+          <article class="pack-card pack-card--featured" data-reveal data-stagger="1">
             <div class="pack-card__tag pack-card__tag--red">Paling Populer</div>
             <h3>4-Pack Chill Bundle</h3>
             <p class="pack-card__sub">4 × 220 ml Kaleng Aluminium</p>
@@ -490,7 +491,7 @@
             </button>
           </article>
 
-          <article class="pack-card" data-reveal>
+          <article class="pack-card" data-reveal data-stagger="2">
             <div class="pack-card__tag">Stok Penuh</div>
             <h3>1 Karton (24 Kaleng)</h3>
             <p class="pack-card__sub">24 × 220 ml Kaleng Aluminium</p>
@@ -596,12 +597,12 @@
 
   <!-- Slide-over Cart Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Belanja">
+  <aside class="cart-drawer" id="cartDrawer" data-lenis-prevent style="overscroll-behavior: contain;" aria-label="Keranjang Belanja">
     <div class="cart-drawer__head">
       <h3>Keranjang Showcase</h3>
       <button class="icon-close" id="closeCartBtn" aria-label="Tutup keranjang">&times;</button>
     </div>
-    <div class="cart-drawer__body" id="cartItems">
+    <div class="cart-drawer__body" id="cartItems" data-lenis-prevent style="overscroll-behavior: contain;">
       <p class="cart-empty">Keranjang masih kosong. Pilih paket favorit Anda!</p>
     </div>
     <div class="cart-drawer__foot">
@@ -619,6 +620,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

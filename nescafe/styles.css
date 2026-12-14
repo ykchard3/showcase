@@ -32,6 +32,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
   background-color: var(--bg-espresso);
   color: var(--text-main);
   font-family: var(--font-body);
@@ -142,7 +143,11 @@ h2 {
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.95rem;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .btn--primary {
@@ -154,7 +159,11 @@ h2 {
 .btn--primary:hover:not(:disabled) {
   transform: translateY(-2px);
   background: linear-gradient(135deg, var(--nescafe-red-hover) 0%, #c0181e 100%);
-  box-shadow: 0 14px 34px rgba(217, 30, 36, 0.48);
+  box-shadow: 0 14px 34px rgba(217, 30, 36, 0.52);
+}
+
+.btn--primary:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .btn--primary:disabled {
@@ -169,9 +178,14 @@ h2 {
 }
 
 .btn--ghost:hover {
-  background: rgba(214, 152, 90, 0.12);
+  background: rgba(214, 152, 90, 0.14);
   border-color: var(--crema);
   transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(214, 152, 90, 0.28);
+}
+
+.btn--ghost:active {
+  transform: scale(0.96);
 }
 
 .btn--full {
@@ -262,12 +276,18 @@ h2 {
   border: 1px solid var(--border-bean);
   font-size: 0.88rem;
   font-weight: 600;
-  transition: all 0.25s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cart-btn:hover {
   border-color: var(--crema);
   background: rgba(214, 152, 90, 0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(214, 152, 90, 0.35);
+}
+
+.cart-btn:active {
+  transform: scale(0.96);
 }
 
 .cart-badge {
@@ -507,6 +527,22 @@ h2 {
   visibility: hidden;
 }
 
+.can-shimmer {
+  position: absolute;
+  width: 190px;
+  height: 340px;
+  border-radius: 28px;
+  z-index: 1;
+  opacity: 0.6;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  pointer-events: none;
+}
+
+.can-showcase.is-3d-ready .can-shimmer {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .can-controls {
   position: absolute;
   bottom: -6px;
@@ -546,12 +582,18 @@ h2 {
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--text-muted);
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .can-ctrl-btn:hover {
   color: var(--text-main);
   background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px -4px rgba(214, 152, 90, 0.25);
+}
+
+.can-ctrl-btn:active {
+  transform: scale(0.96);
 }
 
 .can-ctrl-btn.is-active {
@@ -912,12 +954,18 @@ h2 {
   border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
-  transition: all 0.25s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .flavor-tab:hover {
   background: var(--bg-card-hover);
   border-color: var(--border-bean);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(214, 152, 90, 0.22);
+}
+
+.flavor-tab:active {
+  transform: scale(0.98);
 }
 
 .flavor-tab.is-active {
@@ -1262,6 +1310,13 @@ h2 {
   border-radius: var(--radius-md);
   background: rgba(29, 18, 12, 0.7);
   border: 1px solid var(--border-soft);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
+}
+
+.craft-step:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-bean);
+  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.55);
 }
 
 .craft-step__num {
@@ -1300,12 +1355,18 @@ h2 {
   border: 1px solid var(--border-soft);
   font-weight: 600;
   color: var(--text-muted);
-  transition: all 0.25s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .serve-btn:hover {
   border-color: var(--border-bean);
   color: var(--text-main);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(214, 152, 90, 0.28);
+}
+
+.serve-btn:active {
+  transform: scale(0.96);
 }
 
 .serve-btn.is-active {
@@ -1412,12 +1473,13 @@ h2 {
   border-radius: var(--radius-lg);
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
 }
 
 .pack-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   border-color: var(--border-bean);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
 }
 
 .pack-card--featured {
@@ -1690,6 +1752,17 @@ h2 {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.08);
   font-weight: 700;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.qty-btn:hover {
+  background: rgba(214, 152, 90, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(214, 152, 90, 0.25);
+}
+
+.qty-btn:active {
+  transform: scale(0.96);
 }
 
 .cart-drawer__foot {
@@ -1743,11 +1816,25 @@ h2 {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Skeleton Shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(214, 152, 90, 0.06) 25%, rgba(214, 152, 90, 0.16) 50%, rgba(214, 152, 90, 0.06) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
 /* Scroll Reveal */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-reveal].is-visible {
@@ -1792,5 +1879,57 @@ h2 {
 
   .serve-meta {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .cart-btn,
+  .can-ctrl-btn,
+  .serve-btn,
+  .flavor-tab,
+  .pack-card,
+  .craft-step,
+  .qty-btn {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .cart-btn:hover,
+  .cart-btn:active,
+  .can-ctrl-btn:hover,
+  .can-ctrl-btn:active,
+  .serve-btn:hover,
+  .serve-btn:active,
+  .flavor-tab:hover,
+  .flavor-tab:active,
+  .pack-card:hover,
+  .craft-step:hover,
+  .qty-btn:hover,
+  .qty-btn:active {
+    transform: none;
+  }
+
+  .can-ring,
+  .can-img,
+  .marquee__track,
+  .decor-bean,
+  .decor-ice,
+  .coffee-wave,
+  .ice-cube,
+  .skeleton-shimmer {
+    animation: none;
   }
 }

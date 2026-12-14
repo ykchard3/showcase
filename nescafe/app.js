@@ -302,17 +302,55 @@ checkoutBtn?.addEventListener("click", () => {
   closeCart();
 });
 
-// Scroll Reveal Observer
-const revealEls = document.querySelectorAll("[data-reveal]");
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
+// Smooth Scroll (Lenis) & Scroll Reveal Observer
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let lenis = null;
+if (!prefersReducedMotion && typeof window.Lenis !== "undefined") {
+  lenis = new window.Lenis({
+    duration: 1.15,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+  });
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#") return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -74 });
       }
     });
-  },
-  { threshold: 0.12 }
-);
-revealEls.forEach((el) => revealObserver.observe(el));
+  });
+}
+
+const revealEls = document.querySelectorAll("[data-reveal]");
+if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+  revealEls.forEach((el) => el.classList.add("is-visible"));
+} else {
+  const revealObserver = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  revealEls.forEach((el) => {
+    if (el.dataset.stagger !== undefined) {
+      el.style.transitionDelay = `${Number(el.dataset.stagger) * 70}ms`;
+    }
+    revealObserver.observe(el);
+  });
+}
