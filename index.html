@@ -3,31 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web Showcase — Koleksi Demo Website</title>
-  <meta name="description" content="Koleksi demo website dan landing page dengan desain bersih, responsif di HP, ringan diakses, dan terintegrasi langsung ke WhatsApp." />
+  <title>Web Showcase — Koleksi Demo Website Modern</title>
+  <meta name="description" content="Koleksi demo website dan landing page modern dengan desain berkelas, responsif di HP, ringan diakses, dan terintegrasi langsung ke WhatsApp." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #141416;
-      --bg-card: #222226;
-      --bg-cta: #1A1A1E;
-      --border-subtle: #2E2E33;
-      --text-primary: #ECEAE4;
-      --text-muted: #8E8A82;
-      --accent: #A69276;
-      --accent-hover: #B5A186;
-      --accent-text: #141416;
-      --shimmer-base: #1D1D20;
-      --shimmer-highlight: #2A2A2F;
+      --bg-canvas: #09090B;
+      --bg-elevated: #111115;
+      --bg-card: #141419;
+      --bg-card-hover: #18181F;
+      --bg-surface: #1C1C24;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-accent: rgba(214, 179, 124, 0.44);
+
+      --text-primary: #F5F2EB;
+      --text-secondary: #B8B3A8;
+      --text-muted: #84807A;
+
+      --accent: #D6B37C;
+      --accent-bright: #E8CAA0;
+      --accent-dim: rgba(214, 179, 124, 0.12);
+      --accent-text: #110F0C;
+      --emerald: #34D399;
+
+      --shimmer-base: #16161C;
+      --shimmer-highlight: #252530;
 
       --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --container: 1120px;
-      --radius-card: 14px;
-      --radius-btn: 8px;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --container: 1180px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-tactile: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     *,
@@ -39,24 +56,39 @@
     }
 
     html {
-      scroll-behavior: auto;
+      scroll-behavior: smooth;
       overflow-x: clip;
-      background-color: var(--bg-main);
+      background-color: var(--bg-canvas);
+      color-scheme: dark;
     }
 
     body {
       font-family: var(--font-body);
-      background-color: var(--bg-main);
+      background-color: var(--bg-canvas);
       color: var(--text-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: clip;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
     }
 
     a:focus-visible,
@@ -72,21 +104,66 @@
       padding: 0 1.25rem;
     }
 
-    /* Sticky Header (Lightweight semi-transparent solid, no backdrop-filter) */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: rgba(20, 20, 22, 0.94);
-      border-bottom: 1px solid var(--border-subtle);
+    /* Ambient Studio Backdrop (Static GPU-friendly gradients, no heavy blur) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
     }
 
-    .header__inner {
+    .ambient-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 45% at 78% 12%, rgba(214, 179, 124, 0.11) 0%, rgba(214, 179, 124, 0.03) 42%, transparent 72%),
+        radial-gradient(ellipse 50% 40% at 15% 4%, rgba(245, 242, 235, 0.045) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 50% 96%, rgba(214, 179, 124, 0.055) 0%, transparent 70%);
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 75% 58% at 50% 18%, #000 18%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 58% at 50% 18%, #000 18%, transparent 78%);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Floating Pill Navbar */
+    .header-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: 0.75rem 1rem 0;
+      pointer-events: none;
+    }
+
+    .header {
+      pointer-events: auto;
+      max-width: var(--container);
+      margin: 0 auto;
+      height: 58px;
+      padding: 0 0.65rem 0 0.9rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
-      gap: 1rem;
+      gap: 0.75rem;
+      background-color: rgba(16, 16, 21, 0.92);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 14px 36px -14px rgba(0, 0, 0, 0.78);
     }
 
     .brand {
@@ -94,499 +171,1555 @@
       align-items: center;
       gap: 0.6rem;
       font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.98rem;
+      font-weight: 700;
+      font-size: 0.94rem;
       letter-spacing: -0.02em;
       color: var(--text-primary);
       white-space: nowrap;
       flex-shrink: 0;
-      border-radius: 6px;
+      border-radius: var(--radius-pill);
+      padding: 0.25rem 0.35rem 0.25rem 0;
+    }
+
+    .brand__mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(214, 179, 124, 0.22), rgba(214, 179, 124, 0.06));
+      border: 1px solid rgba(214, 179, 124, 0.36);
+      display: grid;
+      place-items: center;
+      color: var(--accent-bright);
+      flex-shrink: 0;
     }
 
     .nav__center {
       display: none;
       align-items: center;
-      gap: 2rem;
+      gap: 0.25rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.24rem;
     }
 
     .nav__link {
       font-family: var(--font-display);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-secondary);
+      padding: 0.38rem 0.95rem;
+      border-radius: var(--radius-pill);
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: color 0.2s ease;
-      border-radius: 4px;
+      transition:
+        color 0.2s var(--ease-tactile),
+        background-color 0.2s var(--ease-tactile);
     }
 
     .nav__link:hover {
       color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.07);
     }
 
     .nav__contact {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 0.42rem 0.8rem;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
+      gap: 0.45rem;
+      height: 38px;
+      padding: 0 1rem;
+      border-radius: var(--radius-pill);
       font-family: var(--font-display);
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      background-color: transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 100%);
+      border: 1px solid rgba(232, 202, 160, 0.55);
       white-space: nowrap;
       flex-shrink: 0;
-      transition:
-        border-color 0.2s ease,
-        background-color 0.2s ease,
-        color 0.2s ease;
+      transition: all 0.25s var(--ease-tactile);
     }
 
-    .nav__contact:hover,
-    .nav__contact:focus-visible {
-      border-color: var(--accent);
-      background-color: rgba(166, 146, 118, 0.08);
+    .nav__contact:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px -6px rgba(214, 179, 124, 0.48);
     }
 
-    .nav__contact svg {
-      color: var(--accent);
-      flex-shrink: 0;
+    .nav__contact:active {
+      transform: scale(0.96);
     }
 
-    /* Buttons (Flat, No Glow) */
+    /* Tactile Buttons (web-micro-interaction standard) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.88rem 1.55rem;
-      border-radius: var(--radius-btn);
+      gap: 0.55rem;
+      padding: 0.84rem 1.45rem;
+      border-radius: var(--radius-pill);
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       letter-spacing: -0.01em;
-      cursor: pointer;
       white-space: nowrap;
-      transition:
-        transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
-        background-color 0.22s ease,
-        border-color 0.22s ease;
+      transition: all 0.25s var(--ease-tactile);
     }
 
-    .btn--light {
+    .btn--primary {
       background-color: var(--text-primary);
-      color: var(--bg-main);
-      border: 1px solid var(--text-primary);
+      color: var(--bg-canvas);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.14);
     }
 
-    .btn--light:hover {
-      background-color: #DCD8D0;
-      border-color: #DCD8D0;
+    .btn--primary:hover {
       transform: translateY(-2px);
+      background-color: #FFFFFF;
+      box-shadow: 0 12px 26px -8px rgba(245, 242, 235, 0.34);
     }
 
-    .btn--light:active {
+    .btn--primary:active {
       transform: scale(0.96);
     }
 
     .btn--accent {
-      background-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 100%);
       color: var(--accent-text);
-      border: 1px solid var(--accent);
+      border: 1px solid rgba(232, 202, 160, 0.6);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .btn--accent:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
       transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(214, 179, 124, 0.5);
     }
 
     .btn--accent:active {
       transform: scale(0.96);
     }
 
-    /* Hero (Static subtle gradient, compact height so spotlight card peeks) */
+    .btn--ghost {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn--ghost:hover {
+      transform: translateY(-2px);
+      background-color: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn--ghost:active {
+      transform: scale(0.96);
+    }
+
+    .btn--sm {
+      padding: 0.62rem 1.05rem;
+      font-size: 0.83rem;
+    }
+
+    /* Split Modern Hero */
     .hero {
-      padding: 56px 0 36px;
-      border-bottom: 1px solid var(--border-subtle);
-      background-image: radial-gradient(
-        ellipse 65% 70% at 50% 15%,
-        rgba(166, 146, 118, 0.055) 0%,
-        rgba(236, 234, 228, 0.02) 50%,
-        transparent 78%
-      );
+      padding: 3.25rem 0 4rem;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: center;
     }
 
     .hero__content {
-      max-width: 720px;
+      max-width: 590px;
     }
 
-    .hero__eyebrow {
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.85rem 0.38rem 0.62rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
       font-family: var(--font-display);
-      font-size: 0.875rem;
-      font-weight: 400;
-      letter-spacing: 0.03em;
-      color: var(--accent);
-      margin-bottom: 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 1.4rem;
+    }
+
+    .status-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--emerald);
+      opacity: 0.55;
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.7; }
+      75%, 100% { transform: scale(1.9); opacity: 0; }
     }
 
     .hero__title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 5.4vw, 3.35rem);
-      font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
+      font-size: clamp(2.25rem, 5.2vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
       color: var(--text-primary);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.25rem;
     }
 
     .hero__title em {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
-      letter-spacing: 0;
-      font-size: 1.08em;
-      color: var(--text-primary);
+      font-size: 1.13em;
+      letter-spacing: -0.01em;
+      color: var(--accent-bright);
     }
 
     .hero__subtitle {
-      font-size: clamp(0.96rem, 2vw, 1.05rem);
-      color: var(--text-muted);
-      max-width: 56ch;
-      line-height: 1.65;
+      font-size: clamp(0.96rem, 1.8vw, 1.06rem);
+      color: var(--text-secondary);
+      max-width: 50ch;
+      line-height: 1.68;
       margin-bottom: 1.85rem;
     }
 
-    .hero__action {
+    .hero__actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
     }
 
-    /* Showcase Gallery */
-    .showcase {
-      padding: 3.5rem 0 4rem;
+    .hero__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .stat__value {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .stat__value span {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .stat__label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Hero Stage Deck */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .hero-stage__frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 30px 70px -24px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Subtle stacked back plate */
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      inset: 14px -10px -14px 18px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(214, 179, 124, 0.16);
+      background: linear-gradient(135deg, rgba(214, 179, 124, 0.06), rgba(20, 20, 25, 0.4));
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.72rem 1rem;
+      background-color: rgba(10, 10, 13, 0.95);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .browser-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .browser-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .browser-dots span:first-child { background-color: rgba(248, 113, 113, 0.55); }
+    .browser-dots span:nth-child(2) { background-color: rgba(251, 191, 36, 0.55); }
+    .browser-dots span:nth-child(3) { background-color: rgba(52, 211, 153, 0.55); }
+
+    .browser-url {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.7rem;
+      border-radius: 7px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .browser-live::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+    }
+
+    .stage-viewport {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-elevated);
+    }
+
+    .stage-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.03);
+      transition:
+        opacity 0.55s var(--ease-out),
+        transform 0.75s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .stage-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .stage-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(9, 9, 11, 0.9) 0%,
+        rgba(9, 9, 11, 0.42) 38%,
+        rgba(9, 9, 11, 0.08) 72%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .stage-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.9rem;
+      z-index: 2;
+    }
+
+    .stage-overlay__meta {
+      min-width: 0;
+    }
+
+    .stage-overlay__tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      margin-bottom: 0.2rem;
+    }
+
+    .stage-overlay__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1.22;
+    }
+
+    .stage-overlay__note {
+      font-size: 0.8rem;
+      color: rgba(245, 242, 235, 0.74);
+      margin-top: 0.15rem;
+    }
+
+    .stage-overlay__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .stage-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background-color: rgba(17, 17, 21, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-primary);
+      transition: all 0.25s var(--ease-tactile);
+    }
+
+    .stage-icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.65);
+    }
+
+    .stage-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .stage-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 38px;
+      padding: 0 0.95rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.25s var(--ease-tactile);
+    }
+
+    .stage-open-btn:hover {
+      transform: translateY(-2px);
+      background-color: var(--accent-bright);
+      box-shadow: 0 8px 20px -6px rgba(214, 179, 124, 0.45);
+    }
+
+    .stage-open-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Stage Selector Tabs */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.9rem;
+    }
+
+    .stage-tab {
+      position: relative;
+      text-align: left;
+      padding: 0.72rem 0.8rem 0.82rem;
+      border-radius: var(--radius-md);
+      background-color: rgba(20, 20, 25, 0.75);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition:
+        border-color 0.22s var(--ease-tactile),
+        background-color 0.22s var(--ease-tactile),
+        transform 0.22s var(--ease-tactile);
+    }
+
+    .stage-tab:hover {
+      border-color: var(--border-strong);
+      background-color: rgba(28, 28, 36, 0.85);
+    }
+
+    .stage-tab.is-active {
+      border-color: var(--border-accent);
+      background-color: rgba(214, 179, 124, 0.08);
+    }
+
+    .stage-tab__idx {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-bottom: 0.14rem;
+    }
+
+    .stage-tab.is-active .stage-tab__idx {
+      color: var(--accent-bright);
+    }
+
+    .stage-tab__name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage-tab.is-active .stage-tab__name {
+      color: var(--text-primary);
+    }
+
+    .stage-tab__bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .stage-tab__fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    .stage-tab.is-active .stage-tab__fill {
+      animation: tabProgress 5.5s linear forwards;
+    }
+
+    .hero-stage.is-paused .stage-tab.is-active .stage-tab__fill {
+      animation-play-state: paused;
+    }
+
+    @keyframes tabProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* Section Header */
+    .section {
+      padding: 4.25rem 0;
+    }
+
+    .section--tight-top {
+      padding-top: 2rem;
     }
 
     .section-head {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      margin-bottom: 2rem;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
     }
 
     .section-head__eyebrow {
-      font-family: var(--font-display);
-      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head__eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background-color: var(--accent);
+      opacity: 0.75;
     }
 
     .section-head__title {
       font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3.2vw, 1.9rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
       color: var(--text-primary);
     }
 
+    .section-head__desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-top: 0.45rem;
+    }
+
+    /* Filter Pills */
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.32rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      align-self: flex-start;
+    }
+
+    .filter-btn {
+      padding: 0.46rem 1rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.22s var(--ease-tactile);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      font-weight: 600;
+      box-shadow: 0 4px 14px -4px rgba(245, 242, 235, 0.25);
+    }
+
+    /* Showcase Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.5rem;
     }
 
-    .card {
+    .project-card {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
       display: flex;
       flex-direction: column;
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
+      border-radius: var(--radius-xl);
       overflow: hidden;
       transition:
-        transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-        border-color 0.25s ease;
+        transform 0.28s var(--ease-tactile),
+        box-shadow 0.28s var(--ease-tactile),
+        border-color 0.28s var(--ease-tactile),
+        background-color 0.28s var(--ease-tactile);
     }
 
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(166, 146, 118, 0.48);
-    }
-
-    .card:active {
-      transform: translateY(-2px);
-    }
-
-    .card__preview {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background-color: var(--bg-cta);
-      border-bottom: 1px solid var(--border-subtle);
-      overflow: hidden;
-    }
-
-    .card__preview::after {
+    .project-card::before {
       content: "";
       position: absolute;
       inset: 0;
+      border-radius: inherit;
       pointer-events: none;
-      background: linear-gradient(
-        to top,
-        rgba(34, 34, 38, 0.65) 0%,
-        rgba(34, 34, 38, 0.15) 30%,
-        transparent 62%
-      );
-    }
-
-    .card__preview.is-loaded {
-      animation: none;
-      background: var(--bg-cta);
-    }
-
-    .card__img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .card__img--kuliner {
-      object-position: center 45%;
-    }
-
-    .card__img.is-error {
       opacity: 0;
-      pointer-events: none;
+      background: radial-gradient(
+        480px circle at var(--mx) var(--my),
+        rgba(214, 179, 124, 0.12),
+        transparent 58%
+      );
+      transition: opacity 0.3s ease;
+      z-index: 0;
     }
 
-    .card:hover .card__img {
-      transform: scale(1.03);
+    .project-card > * {
+      position: relative;
+      z-index: 1;
     }
 
-    .card__body {
-      padding: 1.25rem 1.4rem;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
+    .project-card:hover {
+      transform: translateY(-6px);
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-accent);
+      box-shadow:
+        0 22px 46px -16px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(214, 179, 124, 0.16);
     }
 
-    .card__meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      min-width: 0;
+    .project-card:hover::before {
+      opacity: 1;
     }
 
-    .card__category {
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-muted);
+    .project-card.is-hidden {
+      display: none;
     }
 
-    .card__title {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.3;
+    .project-card__media-wrap {
+      display: block;
+      position: relative;
+      background-color: #0D0D11;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.75rem 0.75rem 0;
     }
 
-    .card__feature {
-      font-size: 0.84rem;
-      color: var(--accent);
-      margin-top: 0.1rem;
-    }
-
-    .card__arrow {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      display: grid;
-      place-items: center;
-      color: var(--text-primary);
-      transition:
-        border-color 0.25s ease,
-        color 0.25s ease,
-        transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .card:hover .card__arrow {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translate(2px, -2px);
-    }
-
-    /* 3-Column Value Strip */
-    .value-strip {
-      padding: 0 0 4rem;
-    }
-
-    .value-strip__box {
-      background-color: var(--bg-cta);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
-      display: grid;
-      grid-template-columns: 1fr;
+    .project-card__chrome {
+      border-radius: 12px 12px 0 0;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: none;
+      background-color: var(--bg-elevated);
     }
 
-    .value-strip__item {
-      padding: 1.4rem 1.5rem;
+    .mini-bar {
       display: flex;
-      align-items: flex-start;
-      gap: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.7rem;
+      background-color: rgba(12, 12, 16, 0.96);
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .value-strip__item:last-child {
-      border-bottom: none;
+    .mini-bar__path {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .value-strip__icon {
-      flex-shrink: 0;
-      color: var(--accent);
-      margin-top: 2px;
+    .project-card__preview {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--bg-elevated);
     }
 
-    .value-strip__content {
+    .project-card__preview.is-loaded {
+      animation: none;
+      background: var(--bg-elevated);
+    }
+
+    .project-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease-out);
+    }
+
+    .project-card__img--kuliner {
+      object-position: center 45%;
+    }
+
+    .project-card__img.is-error {
+      opacity: 0;
+    }
+
+    .project-card:hover .project-card__img {
+      transform: scale(1.04);
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(10, 10, 13, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--accent-bright);
+    }
+
+    .project-card__body {
+      padding: 1.35rem 1.45rem 1.45rem;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      flex: 1;
+      gap: 1rem;
     }
 
-    .value-strip__title {
+    .project-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.68rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-dim);
+      border: 1px solid rgba(214, 179, 124, 0.28);
       font-family: var(--font-display);
-      font-size: 0.95rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+
+    .card-index {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .project-card__title {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-card__desc {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.62rem;
+      border-radius: 7px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+    }
+
+    .project-card__footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .project-card__footer .btn--primary,
+    .project-card__footer .btn--accent {
+      flex: 1 1 auto;
+    }
+
+    /* Bento Capabilities Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      overflow: hidden;
+      transition:
+        transform 0.28s var(--ease-tactile),
+        border-color 0.28s var(--ease-tactile),
+        box-shadow 0.28s var(--ease-tactile);
+    }
+
+    .bento-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-accent);
+      box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.68);
+    }
+
+    .bento-card__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--accent-dim);
+      border: 1px solid rgba(214, 179, 124, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--accent-bright);
+    }
+
+    .bento-card__title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .bento-card__desc {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .bento-visual {
+      margin-top: auto;
+      border-radius: 14px;
+      background-color: #0D0D11;
+      border: 1px solid var(--border-subtle);
+      padding: 1rem;
+    }
+
+    /* Mini Visual 1: Responsive Frames */
+    .visual-devices {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.85rem;
+      min-height: 112px;
+    }
+
+    .v-desktop {
+      width: 190px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #16161D;
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .v-desktop__bar {
+      display: flex;
+      gap: 4px;
+    }
+
+    .v-desktop__bar i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .v-hero-box {
+      height: 36px;
+      border-radius: 6px;
+      background: linear-gradient(120deg, rgba(214, 179, 124, 0.24), rgba(214, 179, 124, 0.05));
+      border: 1px solid rgba(214, 179, 124, 0.32);
+    }
+
+    .v-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+    }
+
+    .v-row i {
+      height: 24px;
+      border-radius: 5px;
+      background-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .v-phone {
+      width: 58px;
+      border-radius: 10px;
+      border: 1px solid rgba(214, 179, 124, 0.45);
+      background-color: #16161D;
+      padding: 0.42rem 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .v-phone__notch {
+      width: 18px;
+      height: 3px;
+      border-radius: 99px;
+      background-color: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 0.1rem;
+    }
+
+    .v-phone i {
+      display: block;
+      height: 16px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .v-phone i:nth-child(2) {
+      height: 28px;
+      background: linear-gradient(135deg, rgba(214, 179, 124, 0.28), rgba(214, 179, 124, 0.08));
+    }
+
+    /* Mini Visual 2: Performance Metrics */
+    .visual-perf {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .perf-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .perf-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    .perf-label strong {
+      color: var(--emerald);
+      font-weight: 500;
+    }
+
+    .perf-track {
+      height: 6px;
+      border-radius: 99px;
+      background-color: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .perf-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--emerald));
+    }
+
+    /* Mini Visual 3: WhatsApp Flow */
+    .visual-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .chat-bubble {
+      max-width: 90%;
+      padding: 0.55rem 0.78rem;
+      border-radius: 12px;
+      font-size: 0.77rem;
+      line-height: 1.42;
+    }
+
+    .chat-bubble--in {
+      align-self: flex-start;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-bubble--out {
+      align-self: flex-end;
+      background-color: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--text-primary);
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-meta {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--emerald);
+      margin-top: 0.2rem;
+      text-align: right;
+    }
+
+    /* Mini Visual 4: Brand Swatches */
+    .visual-themes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .theme-chip {
+      padding: 0.68rem;
+      border-radius: 10px;
+      background-color: #16161D;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .theme-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .theme-dots i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .theme-chip__label {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-primary);
-      letter-spacing: -0.01em;
     }
 
-    .value-strip__desc {
-      font-size: 0.85rem;
+    .theme-chip__sub {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
       color: var(--text-muted);
-      line-height: 1.5;
     }
 
-    /* Centered Closing CTA (Single WhatsApp Button) */
-    .contact-cta {
-      padding: 0 0 4.5rem;
+    /* Workflow Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .step-card {
+      position: relative;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .step-card__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--accent-dim);
+      border: 1px solid rgba(214, 179, 124, 0.32);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent-bright);
+    }
+
+    .step-card__title {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .step-card__desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.56;
+    }
+
+    /* Closing CTA */
+    .cta-section {
+      padding: 2.5rem 0 4.5rem;
     }
 
     .cta-box {
-      background-color: var(--bg-cta);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
-      padding: 2.75rem 1.5rem;
+      position: relative;
+      border-radius: 28px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 3rem 1.5rem;
       text-align: center;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 1.5rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .cta-box__text {
-      max-width: 520px;
+    .cta-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 65% 60% at 50% 0%, rgba(214, 179, 124, 0.16) 0%, transparent 65%),
+        radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: auto, 28px 28px;
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .cta-box > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-box__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-bright);
     }
 
     .cta-box__title {
       font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3.2vw, 1.9rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
       color: var(--text-primary);
-      margin-bottom: 0.55rem;
+      max-width: 18ch;
+      margin: 0 auto;
+    }
+
+    .cta-box__title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-bright);
+      font-size: 1.12em;
     }
 
     .cta-box__desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      line-height: 1.65;
     }
 
-    .cta-box .btn {
+    .cta-box__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
       width: 100%;
-      max-width: 280px;
+    }
+
+    .copy-feedback {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--emerald);
+      min-height: 1.1rem;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .copy-feedback.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Footer */
     .footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 1.75rem 0;
+      padding: 1.8rem 0 2.2rem;
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: center;
       font-size: 0.82rem;
       color: var(--text-muted);
-      text-align: center;
     }
 
-    /* Tablet & Desktop */
-    @media (min-width: 640px) {
-      .cta-box .btn {
-        width: auto;
-        max-width: none;
-      }
+    .footer__links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
     }
 
-    @media (min-width: 768px) {
-      .nav__center {
-        display: flex;
-      }
-
-      .hero {
-        padding: 72px 0 48px;
-      }
-
-      .cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.65rem;
-      }
-
-      .card--spotlight {
-        grid-column: 1 / -1;
-      }
-
-      .card--spotlight .card__preview {
-        aspect-ratio: 21 / 9;
-        max-height: 360px;
-      }
-
-      .card--spotlight .card__body {
-        padding: 1.45rem 1.75rem;
-      }
-
-      .card--spotlight .card__title {
-        font-size: 1.35rem;
-      }
-
-      .value-strip__box {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .value-strip__item {
-        padding: 1.65rem 1.5rem;
-        border-bottom: none;
-        border-right: 1px solid var(--border-subtle);
-      }
-
-      .value-strip__item:last-child {
-        border-right: none;
-      }
-
-      .cta-box {
-        padding: 3.5rem 2.5rem;
-      }
+    .footer__links a {
+      transition: color 0.2s ease;
     }
 
-    /* Skeleton Shimmer & Scroll Reveal */
+    .footer__links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Interactive Live Preview Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(5, 5, 7, 0.86);
+    }
+
+    .modal__dialog {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      height: min(88vh, 760px);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.92);
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.28s var(--ease-out);
+    }
+
+    .modal.is-open .modal__dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background-color: #0D0D11;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal__title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .modal__title {
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal__url {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal__controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .viewport-switch {
+      display: none;
+      align-items: center;
+      padding: 0.2rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .vp-btn {
+      width: 32px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .vp-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .vp-btn.is-active {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--accent-bright);
+    }
+
+    .modal__close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background-color: rgba(255, 255, 255, 0.04);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .modal__close:hover {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      background-color: rgba(214, 179, 124, 0.1);
+    }
+
+    .modal__stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #08080A;
+      padding: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .modal__frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-card);
+      transition:
+        width 0.35s var(--ease-out),
+        height 0.35s var(--ease-out),
+        border-radius 0.35s var(--ease-out);
+      overflow: hidden;
+    }
+
+    .modal__stage.is-mobile {
+      padding: 1rem;
+    }
+
+    .modal__stage.is-mobile .modal__frame-wrap {
+      width: min(390px, 100%);
+      height: 100%;
+      border-radius: 26px;
+      border: 6px solid #23232C;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal__frame-wrap.is-loaded {
+      animation: none;
+      background: #141418;
+    }
+
+    .modal__iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background-color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal__frame-wrap.is-loaded .modal__iframe {
+      opacity: 1;
+    }
+
+    /* Shimmer & Scroll Reveal */
     @keyframes shimmer {
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
@@ -600,15 +1733,15 @@
         var(--shimmer-base) 75%
       );
       background-size: 200% 100%;
-      animation: shimmer 1.6s infinite linear;
+      animation: shimmer 1.5s infinite linear;
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(20px);
       transition:
-        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.6s var(--ease-out),
+        transform 0.6s var(--ease-out);
     }
 
     .reveal.is-visible {
@@ -616,7 +1749,137 @@
       transform: translateY(0);
     }
 
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .viewport-switch {
+        display: inline-flex;
+      }
+
+      .footer__inner {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .header-wrap {
+        padding: 1rem 1.25rem 0;
+      }
+
+      .nav__center {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 4.5rem 0 5rem;
+      }
+
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      /* Horizontal Spotlight Layout (Card 1 when All, or sole card when filtered) */
+      .project-card--spotlight,
+      .cards-grid.is-single .project-card {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1.22fr 1fr;
+      }
+
+      .project-card--spotlight .project-card__media-wrap,
+      .cards-grid.is-single .project-card .project-card__media-wrap {
+        border-bottom: none;
+        border-right: 1px solid var(--border-subtle);
+        padding: 1.1rem 1.1rem 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .project-card--spotlight .project-card__preview,
+      .cards-grid.is-single .project-card .project-card__preview {
+        aspect-ratio: 16 / 10;
+      }
+
+      .project-card--spotlight .project-card__body,
+      .cards-grid.is-single .project-card .project-card__body {
+        padding: 2rem;
+        justify-content: center;
+      }
+
+      .project-card--spotlight .project-card__title,
+      .cards-grid.is-single .project-card .project-card__title {
+        font-size: 1.65rem;
+      }
+
+      .bento-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      .bento-card--wide {
+        grid-column: span 7;
+      }
+
+      .bento-card--narrow {
+        grid-column: span 5;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cta-box {
+        padding: 4.25rem 3rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero__grid {
+        grid-template-columns: 1.02fr 1fr;
+        gap: 3.5rem;
+      }
+
+      .hero {
+        padding: 5.25rem 0 5.5rem;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .stage-overlay {
+        padding: 0.9rem;
+      }
+
+      .stage-overlay__note {
+        display: none;
+      }
+
+      .stage-open-btn span {
+        display: none;
+      }
+
+      .stage-open-btn {
+        width: 38px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .visual-themes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
       .reveal,
       .reveal.is-visible {
         opacity: 1;
@@ -625,240 +1888,786 @@
       }
 
       .btn,
-      .card,
-      .card__img,
-      .card__arrow,
       .nav__link,
-      .nav__contact {
+      .nav__contact,
+      .project-card,
+      .project-card__img,
+      .bento-card,
+      .stage-slide,
+      .stage-icon-btn,
+      .stage-open-btn,
+      .filter-btn,
+      .modal,
+      .modal__dialog,
+      .modal__frame-wrap {
         transition: none;
       }
 
       .btn:hover,
       .btn:active,
-      .card:hover,
-      .card:active,
-      .card:hover .card__img,
-      .card:hover .card__arrow {
+      .nav__contact:hover,
+      .nav__contact:active,
+      .project-card:hover,
+      .project-card:hover .project-card__img,
+      .bento-card:hover,
+      .stage-icon-btn:hover,
+      .stage-open-btn:hover {
         transform: none;
       }
 
-      .skeleton-shimmer {
+      .status-dot::after,
+      .skeleton-shimmer,
+      .stage-tab.is-active .stage-tab__fill {
         animation: none;
+      }
+
+      .stage-tab.is-active .stage-tab__fill {
+        transform: scaleX(1);
       }
     }
   </style>
 </head>
 <body>
-  <!-- Sticky Navbar -->
-  <header class="header">
-    <div class="container header__inner">
-      <a href="#" class="brand">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ECEAE4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-          <path d="M9 9h6v6H9z"></path>
-        </svg>
-        <span>Web Showcase</span>
-      </a>
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+  </div>
 
-      <nav class="nav__center" aria-label="Navigasi utama">
-        <a href="#karya" class="nav__link">Karya</a>
-        <a href="#keunggulan" class="nav__link">Keunggulan</a>
-      </nav>
+  <div class="page-shell">
+    <!-- Floating Pill Header -->
+    <div class="header-wrap">
+      <header class="header">
+        <a href="#" class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+              <path d="M9 9h6v6H9z"></path>
+            </svg>
+          </span>
+          <span>Web Showcase</span>
+        </a>
 
-      <a href="#kontak" class="nav__contact">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-        </svg>
-        <span>Kontak</span>
-      </a>
+        <nav class="nav__center" aria-label="Navigasi utama">
+          <a href="#karya" class="nav__link">Karya</a>
+          <a href="#keunggulan" class="nav__link">Keunggulan</a>
+          <a href="#alur" class="nav__link">Alur</a>
+        </nav>
+
+        <a href="#kontak" class="nav__contact">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Kontak</span>
+        </a>
+      </header>
     </div>
-  </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero__content reveal">
-          <p class="hero__eyebrow">Make it yours.</p>
-          <h1 class="hero__title">
-            Etalase Digital <em>Terukur</em> untuk Bisnis &amp; Brand Modern
-          </h1>
-          <p class="hero__subtitle">
-            Kumpulan prototipe website siap pakai dengan struktur ringan, tampilan rapi di layar ponsel, dan alur konversi langsung ke WhatsApp.
-          </p>
-          <div class="hero__action">
-            <a href="#karya" class="btn btn--light">Lihat Karya &darr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Asymmetric Demo Gallery -->
-    <section id="karya" class="showcase">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-head__eyebrow">Karya Terpilih</p>
-          <h2 class="section-head__title">Galeri Demo Live</h2>
-        </div>
-
-        <div class="cards-grid">
-          <!-- Spotlight Card: Nescafe Coffee Ice Black -->
-          <a href="./nescafe/index.html" class="card card--spotlight reveal" data-stagger="0">
-            <div class="card__preview skeleton-shimmer">
-              <img
-                src="./assets/nescafe.jpg"
-                alt="Preview website Nescafe Coffee Ice Black"
-                class="card__img"
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-            <div class="card__body">
-              <div class="card__meta">
-                <span class="card__category">Produk &amp; Minuman</span>
-                <h3 class="card__title">Nescafe Coffee Ice Black</h3>
-                <span class="card__feature">Landing Page Visual Modern</span>
+    <main>
+      <!-- Split Modern Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero__grid">
+            <div class="hero__content reveal">
+              <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Tersedia untuk proyek website baru</span>
               </div>
-              <span class="card__arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </span>
-            </div>
-          </a>
 
-          <!-- Card 2: DapurKriuk Nusantara -->
-          <a href="./kuliner/index.html" class="card reveal" data-stagger="1">
-            <div class="card__preview skeleton-shimmer">
-              <img
-                src="./assets/kuliner.jpg"
-                alt="Preview website DapurKriuk Nusantara"
-                class="card__img card__img--kuliner"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card__body">
-              <div class="card__meta">
-                <span class="card__category">Kuliner UMKM</span>
-                <h3 class="card__title">DapurKriuk Nusantara</h3>
-                <span class="card__feature">Filter Menu &amp; Checkout WA</span>
+              <h1 class="hero__title">
+                Etalase Digital <em>Berkelas</em> untuk Bisnis &amp; Brand Modern
+              </h1>
+
+              <p class="hero__subtitle">
+                Kumpulan prototipe website siap pakai dengan visual tajam, interaksi halus di setiap layar, dan alur konversi langsung ke WhatsApp.
+              </p>
+
+              <div class="hero__actions">
+                <a href="#karya" class="btn btn--primary">
+                  <span>Jelajahi Karya</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="m19 12-7 7-7-7"></path>
+                  </svg>
+                </a>
+                <a href="#kontak" class="btn btn--ghost">
+                  <span>Diskusi Proyek</span>
+                </a>
               </div>
-              <span class="card__arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </span>
-            </div>
-          </a>
 
-          <!-- Card 3: JahitRapi Studio -->
-          <a href="./jahit/index.html" class="card reveal" data-stagger="2">
-            <div class="card__preview skeleton-shimmer">
-              <img
-                src="./assets/jahit.jpg"
-                alt="Preview website JahitRapi Studio"
-                class="card__img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card__body">
-              <div class="card__meta">
-                <span class="card__category">Jasa &amp; Konveksi</span>
-                <h3 class="card__title">JahitRapi Studio</h3>
-                <span class="card__feature">Kalkulator Estimasi Biaya</span>
+              <div class="hero__stats" aria-label="Ringkasan showcase">
+                <div class="stat">
+                  <span class="stat__value">03 <span>LIVE</span></span>
+                  <span class="stat__label">Demo website interaktif</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__value">100% <span>MOBILE</span></span>
+                  <span class="stat__label">Tampilan rapi di semua layar</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__value">WA <span>DIRECT</span></span>
+                  <span class="stat__label">Alur tanya &amp; pesan cepat</span>
+                </div>
               </div>
-              <span class="card__arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
+            </div>
+
+            <!-- Interactive Hero Preview Deck -->
+            <div class="hero-stage reveal" id="heroStage" data-stagger="1" aria-label="Pratinjau interaktif demo">
+              <div class="hero-stage__frame">
+                <div class="browser-bar">
+                  <div class="browser-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="browser-url" id="stageUrl">demo/nescafe/index.html</div>
+                  <span class="browser-live">Live</span>
+                </div>
+
+                <div class="stage-viewport">
+                  <!-- Slide 0 -->
+                  <div class="stage-slide is-active" data-slide="0">
+                    <img src="./assets/nescafe.jpg" alt="Pratinjau website Nescafe Coffee Ice Black" loading="eager" decoding="async" />
+                    <div class="stage-overlay">
+                      <div class="stage-overlay__meta">
+                        <span class="stage-overlay__tag">Produk &amp; Minuman</span>
+                        <h2 class="stage-overlay__title">NESCAFÉ Ice Black</h2>
+                        <p class="stage-overlay__note">Hero 3D interaktif &amp; keranjang varian</p>
+                      </div>
+                      <div class="stage-overlay__actions">
+                        <button type="button" class="stage-icon-btn" data-preview="0" aria-label="Preview cepat NESCAFÉ Ice Black" title="Preview cepat">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        </button>
+                        <a href="./nescafe/index.html" class="stage-open-btn" aria-label="Buka demo NESCAFÉ Ice Black">
+                          <span>Buka</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7"></path>
+                            <path d="M7 7h10v10"></path>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 1 -->
+                  <div class="stage-slide" data-slide="1">
+                    <img src="./assets/kuliner.jpg" alt="Pratinjau website DapurKriuk Nusantara" loading="lazy" decoding="async" />
+                    <div class="stage-overlay">
+                      <div class="stage-overlay__meta">
+                        <span class="stage-overlay__tag">Kuliner UMKM</span>
+                        <h2 class="stage-overlay__title">DapurKriuk Nusantara</h2>
+                        <p class="stage-overlay__note">Katalog filter menu &amp; checkout WhatsApp</p>
+                      </div>
+                      <div class="stage-overlay__actions">
+                        <button type="button" class="stage-icon-btn" data-preview="1" aria-label="Preview cepat DapurKriuk Nusantara" title="Preview cepat">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        </button>
+                        <a href="./kuliner/index.html" class="stage-open-btn" aria-label="Buka demo DapurKriuk Nusantara">
+                          <span>Buka</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7"></path>
+                            <path d="M7 7h10v10"></path>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 2 -->
+                  <div class="stage-slide" data-slide="2">
+                    <img src="./assets/jahit.jpg" alt="Pratinjau website JahitRapi Studio" loading="lazy" decoding="async" />
+                    <div class="stage-overlay">
+                      <div class="stage-overlay__meta">
+                        <span class="stage-overlay__tag">Jasa &amp; Konveksi</span>
+                        <h2 class="stage-overlay__title">JahitRapi Studio</h2>
+                        <p class="stage-overlay__note">Kalkulator estimasi biaya jahit custom</p>
+                      </div>
+                      <div class="stage-overlay__actions">
+                        <button type="button" class="stage-icon-btn" data-preview="2" aria-label="Preview cepat JahitRapi Studio" title="Preview cepat">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        </button>
+                        <a href="./jahit/index.html" class="stage-open-btn" aria-label="Buka demo JahitRapi Studio">
+                          <span>Buka</span>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7"></path>
+                            <path d="M7 7h10v10"></path>
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage Switcher Tabs -->
+              <div class="stage-tabs" role="tablist" aria-label="Pilih demo untuk pratinjau">
+                <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-tab="0">
+                  <span class="stage-tab__idx">01</span>
+                  <span class="stage-tab__name">NESCAFÉ</span>
+                  <span class="stage-tab__bar"><span class="stage-tab__fill"></span></span>
+                </button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false" data-tab="1">
+                  <span class="stage-tab__idx">02</span>
+                  <span class="stage-tab__name">DapurKriuk</span>
+                  <span class="stage-tab__bar"><span class="stage-tab__fill"></span></span>
+                </button>
+                <button type="button" class="stage-tab" role="tab" aria-selected="false" data-tab="2">
+                  <span class="stage-tab__idx">03</span>
+                  <span class="stage-tab__name">JahitRapi</span>
+                  <span class="stage-tab__bar"><span class="stage-tab__fill"></span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase Gallery Section -->
+      <section id="karya" class="section section--tight-top">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-head__eyebrow">Karya Terpilih</p>
+              <h2 class="section-head__title">Galeri Demo Live</h2>
+              <p class="section-head__desc">
+                Pilih kategori atau klik Preview untuk mencoba tampilan desktop dan mobile langsung dari halaman ini.
+              </p>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter kategori demo">
+              <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Semua</button>
+              <button type="button" class="filter-btn" data-filter="produk" aria-pressed="false">Produk</button>
+              <button type="button" class="filter-btn" data-filter="kuliner" aria-pressed="false">Kuliner</button>
+              <button type="button" class="filter-btn" data-filter="jasa" aria-pressed="false">Jasa</button>
+            </div>
+          </div>
+
+          <div class="cards-grid" id="cardsGrid">
+            <!-- Card 01: Spotlight -->
+            <article class="project-card project-card--spotlight reveal" data-category="produk" data-stagger="0">
+              <a href="./nescafe/index.html" class="project-card__media-wrap" aria-label="Buka demo NESCAFÉ Ice Black">
+                <div class="project-card__chrome">
+                  <div class="mini-bar">
+                    <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="mini-bar__path">nescafe/index.html</span>
+                    <span class="browser-live">Live</span>
+                  </div>
+                  <div class="project-card__preview skeleton-shimmer">
+                    <img src="./assets/nescafe.jpg" alt="Preview website Nescafe Coffee Ice Black" class="project-card__img" loading="eager" decoding="async" />
+                    <span class="media-badge">3D INTERAKTIF</span>
+                  </div>
+                </div>
+              </a>
+
+              <div class="project-card__body">
+                <div>
+                  <div class="project-card__top">
+                    <span class="cat-pill">Produk &amp; Minuman</span>
+                    <span class="card-index">01</span>
+                  </div>
+                  <h3 class="project-card__title" style="margin-top: 0.75rem;">NESCAFÉ Ice Black</h3>
+                  <p class="project-card__desc">
+                    Landing page visual bertema gelap dengan objek kaleng 3D interaktif, profil rasa, panduan penyajian, serta panel keranjang paket yang halus.
+                  </p>
+                </div>
+
+                <div class="tag-list">
+                  <span class="tag">Three.js 3D</span>
+                  <span class="tag">Keranjang Drawer</span>
+                  <span class="tag">Editorial Dark</span>
+                </div>
+
+                <div class="project-card__footer">
+                  <a href="./nescafe/index.html" class="btn btn--accent btn--sm">
+                    <span>Buka Live Demo</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                  </a>
+                  <button type="button" class="btn btn--ghost btn--sm" data-preview="0">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span>Preview</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 02 -->
+            <article class="project-card reveal" data-category="kuliner" data-stagger="1">
+              <a href="./kuliner/index.html" class="project-card__media-wrap" aria-label="Buka demo DapurKriuk Nusantara">
+                <div class="project-card__chrome">
+                  <div class="mini-bar">
+                    <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="mini-bar__path">kuliner/index.html</span>
+                    <span class="browser-live">Live</span>
+                  </div>
+                  <div class="project-card__preview skeleton-shimmer">
+                    <img src="./assets/kuliner.jpg" alt="Preview website DapurKriuk Nusantara" class="project-card__img project-card__img--kuliner" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </a>
+
+              <div class="project-card__body">
+                <div>
+                  <div class="project-card__top">
+                    <span class="cat-pill">Kuliner UMKM</span>
+                    <span class="card-index">02</span>
+                  </div>
+                  <h3 class="project-card__title" style="margin-top: 0.75rem;">DapurKriuk Nusantara</h3>
+                  <p class="project-card__desc">
+                    Katalog camilan hangat dan menggugah selera lengkap dengan filter kategori menu, keranjang pesanan, dan checkout otomatis ke WhatsApp.
+                  </p>
+                </div>
+
+                <div class="tag-list">
+                  <span class="tag">Filter Menu</span>
+                  <span class="tag">Checkout WA</span>
+                  <span class="tag">Warm Palette</span>
+                </div>
+
+                <div class="project-card__footer">
+                  <a href="./kuliner/index.html" class="btn btn--primary btn--sm">
+                    <span>Buka Live Demo</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                  </a>
+                  <button type="button" class="btn btn--ghost btn--sm" data-preview="1">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span>Preview</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 03 -->
+            <article class="project-card reveal" data-category="jasa" data-stagger="2">
+              <a href="./jahit/index.html" class="project-card__media-wrap" aria-label="Buka demo JahitRapi Studio">
+                <div class="project-card__chrome">
+                  <div class="mini-bar">
+                    <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="mini-bar__path">jahit/index.html</span>
+                    <span class="browser-live">Live</span>
+                  </div>
+                  <div class="project-card__preview skeleton-shimmer">
+                    <img src="./assets/jahit.jpg" alt="Preview website JahitRapi Studio" class="project-card__img" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </a>
+
+              <div class="project-card__body">
+                <div>
+                  <div class="project-card__top">
+                    <span class="cat-pill">Jasa &amp; Konveksi</span>
+                    <span class="card-index">03</span>
+                  </div>
+                  <h3 class="project-card__title" style="margin-top: 0.75rem;">JahitRapi Studio</h3>
+                  <p class="project-card__desc">
+                    Website jasa jahit custom, seragam, dan permak dengan nuansa editorial rapi serta kalkulator estimasi biaya yang praktis bagi pelanggan.
+                  </p>
+                </div>
+
+                <div class="tag-list">
+                  <span class="tag">Kalkulator Biaya</span>
+                  <span class="tag">Linen &amp; Navy</span>
+                  <span class="tag">Konsultasi WA</span>
+                </div>
+
+                <div class="project-card__footer">
+                  <a href="./jahit/index.html" class="btn btn--primary btn--sm">
+                    <span>Buka Live Demo</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                  </a>
+                  <button type="button" class="btn btn--ghost btn--sm" data-preview="2">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span>Preview</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Capabilities Section -->
+      <section id="keunggulan" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-head__eyebrow">Standar Kualitas</p>
+              <h2 class="section-head__title">Dirancang Ringan, Rapi &amp; Siap Pakai</h2>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Bento 1 -->
+            <div class="bento-card bento-card--wide reveal" data-stagger="0">
+              <div class="bento-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="14" height="11" rx="2"></rect>
+                  <path d="M6 19h6"></path>
+                  <path d="M9 15v4"></path>
+                  <rect x="17" y="8" width="5" height="11" rx="1"></rect>
                 </svg>
-              </span>
+              </div>
+              <div>
+                <h3 class="bento-card__title">Responsif Multi-Layar</h3>
+                <p class="bento-card__desc">
+                  Tata letak menyesuaikan otomatis dari ponsel hingga monitor lebar tanpa teks terpotong atau geser horizontal.
+                </p>
+              </div>
+              <div class="bento-visual visual-devices" aria-hidden="true">
+                <div class="v-desktop">
+                  <div class="v-desktop__bar"><i></i><i></i><i></i></div>
+                  <div class="v-hero-box"></div>
+                  <div class="v-row"><i></i><i></i><i></i></div>
+                </div>
+                <div class="v-phone">
+                  <div class="v-phone__notch"></div>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+              </div>
             </div>
-          </a>
+
+            <!-- Bento 2 -->
+            <div class="bento-card bento-card--narrow reveal" data-stagger="1">
+              <div class="bento-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <h3 class="bento-card__title">Akses Cepat &amp; Halus</h3>
+                <p class="bento-card__desc">
+                  Struktur bersih dengan animasi ringan agar tetap mulus dibuka di perangkat kelas menengah.
+                </p>
+              </div>
+              <div class="bento-visual visual-perf" aria-hidden="true">
+                <div class="perf-row">
+                  <div class="perf-label"><span>Struktur Ringan</span><strong>Optimal</strong></div>
+                  <div class="perf-track"><div class="perf-fill" style="width: 96%;"></div></div>
+                </div>
+                <div class="perf-row">
+                  <div class="perf-label"><span>Kelancaran Scroll</span><strong>60 fps</strong></div>
+                  <div class="perf-track"><div class="perf-fill" style="width: 94%;"></div></div>
+                </div>
+                <div class="perf-row">
+                  <div class="perf-label"><span>Kesiapan Mobile</span><strong>100%</strong></div>
+                  <div class="perf-track"><div class="perf-fill" style="width: 100%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bento 3 -->
+            <div class="bento-card bento-card--narrow reveal" data-stagger="2">
+              <div class="bento-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="bento-card__title">Integrasi WhatsApp Praktis</h3>
+                <p class="bento-card__desc">
+                  Pengunjung langsung mengirim ringkasan pesanan atau pertanyaan ke chat tanpa formulir panjang.
+                </p>
+              </div>
+              <div class="bento-visual visual-chat" aria-hidden="true">
+                <div class="chat-bubble chat-bubble--in">
+                  Mau pesan paket 2 box &amp; tanya ongkir.
+                </div>
+                <div class="chat-bubble chat-bubble--out">
+                  Halo! Pesanan dari website sudah tercatat, siap diproses hari ini.
+                  <span class="chat-meta">Terkirim ✓✓</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bento 4 -->
+            <div class="bento-card bento-card--wide reveal" data-stagger="3">
+              <div class="bento-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="bento-card__title">Karakter Visual Sesuai Brand</h3>
+                <p class="bento-card__desc">
+                  Warna, tipografi, dan nuansa halaman disesuaikan dengan identitas usaha—mulai dari gelap modern hingga hangat klasik.
+                </p>
+              </div>
+              <div class="bento-visual visual-themes" aria-hidden="true">
+                <div class="theme-chip">
+                  <div class="theme-dots">
+                    <i style="background:#0C0C0E;"></i>
+                    <i style="background:#C89552;"></i>
+                    <i style="background:#F3EFEA;"></i>
+                  </div>
+                  <span class="theme-chip__label">Dark Studio</span>
+                  <span class="theme-chip__sub">Produk &amp; Kopi</span>
+                </div>
+                <div class="theme-chip">
+                  <div class="theme-dots">
+                    <i style="background:#FFF9F2;"></i>
+                    <i style="background:#EA580C;"></i>
+                    <i style="background:#1C1917;"></i>
+                  </div>
+                  <span class="theme-chip__label">Warm UMKM</span>
+                  <span class="theme-chip__sub">Kuliner &amp; Retail</span>
+                </div>
+                <div class="theme-chip">
+                  <div class="theme-dots">
+                    <i style="background:#FAF7F2;"></i>
+                    <i style="background:#1B263B;"></i>
+                    <i style="background:#B8893A;"></i>
+                  </div>
+                  <span class="theme-chip__label">Editorial</span>
+                  <span class="theme-chip__sub">Jasa &amp; Studio</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 3-Column Value Strip -->
-    <section id="keunggulan" class="value-strip" aria-label="Keunggulan">
-      <div class="container">
-        <div class="value-strip__box reveal">
-          <div class="value-strip__item">
-            <svg class="value-strip__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="7" y="2" width="10" height="20" rx="2"></rect>
-              <path d="M12 18h.01"></path>
-            </svg>
-            <div class="value-strip__content">
-              <h3 class="value-strip__title">Responsif di HP</h3>
-              <p class="value-strip__desc">Nyaman dibuka dari layar ponsel hingga desktop.</p>
+      <!-- Workflow Section -->
+      <section id="alur" class="section section--tight-top">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-head__eyebrow">Alur Kerja</p>
+              <h2 class="section-head__title">Tiga Langkah Sederhana</h2>
             </div>
           </div>
 
-          <div class="value-strip__item">
-            <svg class="value-strip__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <div class="value-strip__content">
-              <h3 class="value-strip__title">Terintegrasi WhatsApp</h3>
-              <p class="value-strip__desc">Alur tanya dan pesan langsung masuk ke chat.</p>
+          <div class="steps-grid">
+            <div class="step-card reveal" data-stagger="0">
+              <span class="step-card__num">01</span>
+              <h3 class="step-card__title">Diskusi Kebutuhan</h3>
+              <p class="step-card__desc">
+                Ceritakan jenis usaha, target pengunjung, serta fitur utama seperti katalog, estimasi biaya, atau tombol WhatsApp.
+              </p>
             </div>
-          </div>
-
-          <div class="value-strip__item">
-            <svg class="value-strip__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-            </svg>
-            <div class="value-strip__content">
-              <h3 class="value-strip__title">Akses Ringan &amp; Cepat</h3>
-              <p class="value-strip__desc">Struktur bersih tanpa beban skrip berlebih.</p>
+            <div class="step-card reveal" data-stagger="1">
+              <span class="step-card__num">02</span>
+              <h3 class="step-card__title">Rancang &amp; Prototipe</h3>
+              <p class="step-card__desc">
+                Tampilan disusun selaras dengan identitas brand Anda dan langsung dapat dicoba di ponsel maupun desktop.
+              </p>
+            </div>
+            <div class="step-card reveal" data-stagger="2">
+              <span class="step-card__num">03</span>
+              <h3 class="step-card__title">Revisi &amp; Siap Tayang</h3>
+              <p class="step-card__desc">
+                Detail teks, gambar, dan interaksi disempurnakan hingga website siap dibagikan ke pelanggan Anda.
+              </p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Centered Closing CTA (Single WhatsApp Button) -->
-    <section id="kontak" class="contact-cta">
-      <div class="container">
-        <div class="cta-box reveal">
-          <div class="cta-box__text">
-            <h2 class="cta-box__title">Siap Membangun Website Usaha Anda?</h2>
+      <!-- Closing CTA -->
+      <section id="kontak" class="cta-section">
+        <div class="container">
+          <div class="cta-box reveal">
+            <p class="cta-box__eyebrow">Mulai Sekarang</p>
+            <h2 class="cta-box__title">Siap Membuat Website Usaha Anda <em>Tampil Beda</em>?</h2>
             <p class="cta-box__desc">
-              Sampaikan kebutuhan bisnis Anda untuk mendapatkan rancangan yang tepat dan efisien.
+              Sampaikan gambaran singkat kebutuhan bisnis Anda untuk mendapatkan rancangan yang tepat, modern, dan efisien.
             </p>
+            <div class="cta-box__actions">
+              <a
+                href="https://wa.me/6285973219315?text=Halo%2C%20saya%20melihat%20demo%20website%20Anda%20dan%20ingin%20bertanya%20tentang%20jasa%20pembuatan%20website."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--accent"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Diskusikan via WhatsApp</span>
+              </a>
+              <button type="button" class="btn btn--ghost" id="copyMsgBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span>Salin Pesan Pembuka</span>
+              </button>
+            </div>
+            <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
           </div>
-          <a
-            href="https://wa.me/6281234567890?text=Halo%2C%20saya%20melihat%20demo%20website%20Anda%20dan%20ingin%20bertanya%20tentang%20jasa%20pembuatan%20website."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--accent"
-          >
-            Diskusikan via WhatsApp
-          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>&copy; 2026 Web Showcase. Koleksi prototipe &amp; demo landing page.</p>
+        <div class="footer__links">
+          <a href="#karya">Karya</a>
+          <a href="#keunggulan">Keunggulan</a>
+          <a href="#alur">Alur</a>
+          <a href="#kontak">Kontak</a>
         </div>
       </div>
-    </section>
-  </main>
+    </footer>
+  </div>
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Web Showcase</p>
+  <!-- Live Preview Modal -->
+  <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog" data-lenis-prevent>
+      <div class="modal__head">
+        <div class="modal__title-wrap">
+          <strong class="modal__title" id="modalTitle">Preview Demo</strong>
+          <span class="modal__url" id="modalUrl">demo/index.html</span>
+        </div>
+
+        <div class="modal__controls">
+          <div class="viewport-switch" role="group" aria-label="Pilih ukuran layar">
+            <button type="button" class="vp-btn is-active" id="vpDesktop" aria-label="Tampilan desktop" aria-pressed="true" title="Desktop">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <path d="M8 21h8"></path>
+                <path d="M12 17v4"></path>
+              </svg>
+            </button>
+            <button type="button" class="vp-btn" id="vpMobile" aria-label="Tampilan mobile" aria-pressed="false" title="Mobile">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+                <path d="M12 18h.01"></path>
+              </svg>
+            </button>
+          </div>
+
+          <a href="#" id="modalOpenFull" class="btn btn--primary btn--sm" style="padding: 0.48rem 0.9rem; font-size: 0.78rem;">
+            <span>Buka Penuh</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <button type="button" class="modal__close" data-close-modal aria-label="Tutup preview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal__stage" id="modalStage" data-lenis-prevent>
+        <div class="modal__frame-wrap skeleton-shimmer" id="modalFrameWrap">
+          <iframe class="modal__iframe" id="modalIframe" title="Pratinjau langsung demo website"></iframe>
+        </div>
+      </div>
     </div>
-  </footer>
+  </div>
 
+  <!-- Optional lightweight Lenis smooth scroll with safe fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script>
     (function () {
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       const prefersReducedMotion = reducedMotionQuery.matches;
-      const header = document.querySelector('.header');
 
-      // Stop skeleton shimmer cleanly once image loads or fails (handles cached/local images)
-      document.querySelectorAll('.card__img').forEach((img) => {
-        const preview = img.closest('.card__preview');
+      const DEMOS = [
+        {
+          title: 'NESCAFÉ Ice Black',
+          url: './nescafe/index.html',
+          label: 'demo/nescafe/index.html'
+        },
+        {
+          title: 'DapurKriuk Nusantara',
+          url: './kuliner/index.html',
+          label: 'demo/kuliner/index.html'
+        },
+        {
+          title: 'JahitRapi Studio',
+          url: './jahit/index.html',
+          label: 'demo/jahit/index.html'
+        }
+      ];
+
+      // 1. Lenis Momentum Smooth Scroll (graceful fallback if CDN unavailable)
+      let lenis = null;
+      function initLenis() {
+        if (prefersReducedMotion || typeof window.Lenis !== 'function') return;
+        lenis = new window.Lenis({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+        function raf(time) {
+          if (lenis) lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      if (document.readyState === 'complete') {
+        initLenis();
+      } else {
+        window.addEventListener('load', initLenis, { once: true });
+      }
+
+      // Smooth anchor navigation
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href) return;
+          if (href === '#') {
+            e.preventDefault();
+            if (lenis) {
+              lenis.scrollTo(0);
+            } else {
+              window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
+            return;
+          }
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          if (lenis) {
+            lenis.scrollTo(target, { offset: -86 });
+          } else {
+            const top = target.getBoundingClientRect().top + window.scrollY - 86;
+            window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          }
+        });
+      });
+
+      // 2. Stop skeleton shimmer when images finish loading or error
+      document.querySelectorAll('.project-card__img').forEach((img) => {
+        const preview = img.closest('.project-card__preview');
         const stopShimmer = () => {
           if (preview) preview.classList.add('is-loaded');
         };
@@ -866,138 +2675,269 @@
           img.classList.add('is-error');
           stopShimmer();
         };
-
         if (img.complete) {
-          if (img.naturalWidth === 0) {
-            handleError();
-          } else {
-            stopShimmer();
-          }
+          if (img.naturalWidth === 0) handleError();
+          else stopShimmer();
         } else {
           img.addEventListener('load', stopShimmer, { once: true });
           img.addEventListener('error', handleError, { once: true });
         }
       });
 
-      // Scroll Reveal (IntersectionObserver) + helper so jumped-past elements never stay invisible
+      // 3. IntersectionObserver Scroll Reveal (unobserve immediately)
       const revealEls = Array.from(document.querySelectorAll('.reveal'));
-
-      function showElement(el, immediate) {
-        if (el.classList.contains('is-visible')) return;
-        if (immediate) {
-          el.style.transitionDelay = '0ms';
-        }
-        el.classList.add('is-visible');
-      }
-
-      function revealPassedElements() {
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        revealEls.forEach((el) => {
-          if (el.classList.contains('is-visible')) return;
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= vh - 20) {
-            showElement(el, rect.top < 0);
-          }
-        });
-      }
-
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        revealEls.forEach((el) => showElement(el, true));
+        revealEls.forEach((el) => el.classList.add('is-visible'));
       } else {
         const revealObserver = new IntersectionObserver(
           (entries, obs) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-                showElement(entry.target, entry.boundingClientRect.top < 0);
-                obs.unobserve(entry.target);
-              }
+              if (!entry.isIntersecting && entry.boundingClientRect.top >= window.innerHeight) return;
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
             });
           },
-          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+          { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
         );
-
         revealEls.forEach((el) => {
           if (el.dataset.stagger !== undefined) {
-            el.style.transitionDelay = (Number(el.dataset.stagger) * 70) + 'ms';
+            el.style.transitionDelay = (Number(el.dataset.stagger) * 75) + 'ms';
           }
           revealObserver.observe(el);
         });
       }
 
-      // Single lightweight smooth scroll (easeOutCubic, ~480ms, cancels immediately on user input)
-      let activeScrollRaf = null;
+      // 4. Interactive Hero Preview Deck (auto-cycle + pause on hover/focus)
+      const heroStage = document.getElementById('heroStage');
+      const stageUrl = document.getElementById('stageUrl');
+      const slides = Array.from(document.querySelectorAll('.stage-slide'));
+      const tabs = Array.from(document.querySelectorAll('.stage-tab'));
+      let activeIndex = 0;
+      let cycleTimer = null;
+      let isStagePaused = false;
+      const CYCLE_MS = 5500;
 
-      function cancelActiveScroll() {
-        if (activeScrollRaf !== null) {
-          cancelAnimationFrame(activeScrollRaf);
-          activeScrollRaf = null;
-          revealPassedElements();
+      function setStageSlide(index) {
+        activeIndex = (index + DEMOS.length) % DEMOS.length;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('is-active', i === activeIndex);
+        });
+        tabs.forEach((tab, i) => {
+          const isCurrent = i === activeIndex;
+          tab.classList.remove('is-active');
+          tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          if (isCurrent) {
+            // Restart progress bar animation cleanly
+            void tab.offsetWidth;
+            tab.classList.add('is-active');
+          }
+        });
+        if (stageUrl) stageUrl.textContent = DEMOS[activeIndex].label;
+      }
+
+      function stopCycle() {
+        if (cycleTimer !== null) {
+          clearInterval(cycleTimer);
+          cycleTimer = null;
         }
       }
 
-      window.addEventListener('wheel', cancelActiveScroll, { passive: true });
-      window.addEventListener('touchstart', cancelActiveScroll, { passive: true });
-
-      function smoothScrollToY(targetY) {
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        const clampedTarget = Math.min(Math.max(0, targetY), maxScroll);
-
-        if (reducedMotionQuery.matches) {
-          window.scrollTo(0, clampedTarget);
-          revealPassedElements();
-          return;
-        }
-
-        cancelActiveScroll();
-        const startY = window.scrollY;
-        const distance = clampedTarget - startY;
-        if (Math.abs(distance) < 2) {
-          revealPassedElements();
-          return;
-        }
-
-        const duration = 480;
-        let startTime = null;
-
-        function step(now) {
-          if (startTime === null) startTime = now;
-          const elapsed = now - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-
-          window.scrollTo(0, startY + distance * eased);
-
-          if (progress < 1) {
-            activeScrollRaf = requestAnimationFrame(step);
-          } else {
-            activeScrollRaf = null;
-            revealPassedElements();
-          }
-        }
-
-        activeScrollRaf = requestAnimationFrame(step);
+      function startCycle() {
+        stopCycle();
+        if (prefersReducedMotion || isStagePaused) return;
+        cycleTimer = setInterval(() => {
+          setStageSlide(activeIndex + 1);
+        }, CYCLE_MS);
       }
 
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', (e) => {
-          const href = anchor.getAttribute('href');
-          if (!href) return;
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.tab);
+          setStageSlide(idx);
+          startCycle();
+        });
+      });
 
-          if (href === '#') {
-            e.preventDefault();
-            smoothScrollToY(0);
-            return;
-          }
+      if (heroStage) {
+        heroStage.addEventListener('mouseenter', () => {
+          isStagePaused = true;
+          heroStage.classList.add('is-paused');
+          stopCycle();
+        });
+        heroStage.addEventListener('mouseleave', () => {
+          isStagePaused = false;
+          heroStage.classList.remove('is-paused');
+          startCycle();
+        });
+        heroStage.addEventListener('focusin', () => {
+          isStagePaused = true;
+          heroStage.classList.add('is-paused');
+          stopCycle();
+        });
+        heroStage.addEventListener('focusout', () => {
+          isStagePaused = false;
+          heroStage.classList.remove('is-paused');
+          startCycle();
+        });
+      }
 
-          const target = document.querySelector(href);
-          if (target) {
-            e.preventDefault();
-            const navbarHeight = header ? header.getBoundingClientRect().height : 0;
-            const targetY = target.getBoundingClientRect().top + window.scrollY - navbarHeight - 16;
-            smoothScrollToY(targetY);
+      startCycle();
+
+      // 5. Category Filter Pills
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const cardsGrid = document.getElementById('cardsGrid');
+      const projectCards = Array.from(document.querySelectorAll('.project-card'));
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          let visibleCount = 0;
+          projectCards.forEach((card) => {
+            const matches = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('is-hidden', !matches);
+            if (matches) {
+              visibleCount += 1;
+              card.classList.add('is-visible');
+            }
+          });
+
+          if (cardsGrid) {
+            cardsGrid.classList.toggle('is-single', visibleCount === 1);
           }
         });
       });
+
+      // 6. Subtle Cursor Spotlight Effect on Project Cards (GPU-friendly opacity)
+      if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+        projectCards.forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+          });
+        });
+      }
+
+      // 7. Interactive Live Preview Modal
+      const modal = document.getElementById('previewModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalUrl = document.getElementById('modalUrl');
+      const modalOpenFull = document.getElementById('modalOpenFull');
+      const modalStage = document.getElementById('modalStage');
+      const modalFrameWrap = document.getElementById('modalFrameWrap');
+      const modalIframe = document.getElementById('modalIframe');
+      const vpDesktop = document.getElementById('vpDesktop');
+      const vpMobile = document.getElementById('vpMobile');
+      let lastTrigger = null;
+
+      function setModalViewport(mode) {
+        const isMobile = mode === 'mobile';
+        modalStage.classList.toggle('is-mobile', isMobile);
+        vpDesktop.classList.toggle('is-active', !isMobile);
+        vpDesktop.setAttribute('aria-pressed', !isMobile ? 'true' : 'false');
+        vpMobile.classList.toggle('is-active', isMobile);
+        vpMobile.setAttribute('aria-pressed', isMobile ? 'true' : 'false');
+      }
+
+      function openPreviewModal(index, triggerEl) {
+        const demo = DEMOS[index];
+        if (!demo || !modal) return;
+        lastTrigger = triggerEl || null;
+        modalTitle.textContent = demo.title;
+        modalUrl.textContent = demo.label;
+        modalOpenFull.setAttribute('href', demo.url);
+        setModalViewport('desktop');
+
+        modalFrameWrap.classList.remove('is-loaded');
+        modalIframe.src = demo.url;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (lenis) lenis.stop();
+        stopCycle();
+
+        const closeBtn = modal.querySelector('.modal__close');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closePreviewModal() {
+        if (!modal || !modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        modalIframe.src = 'about:blank';
+        if (lenis) lenis.start();
+        startCycle();
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      if (modalIframe) {
+        modalIframe.addEventListener('load', () => {
+          if (modalIframe.getAttribute('src') && modalIframe.getAttribute('src') !== 'about:blank') {
+            modalFrameWrap.classList.add('is-loaded');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-preview]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openPreviewModal(Number(btn.dataset.preview), btn);
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach((el) => {
+        el.addEventListener('click', closePreviewModal);
+      });
+
+      if (vpDesktop) vpDesktop.addEventListener('click', () => setModalViewport('desktop'));
+      if (vpMobile) vpMobile.addEventListener('click', () => setModalViewport('mobile'));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+          closePreviewModal();
+        }
+      });
+
+      // 8. Copy Opening Message helper
+      const copyBtn = document.getElementById('copyMsgBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+      const openingMsg = 'Halo, saya melihat demo website Anda dan ingin bertanya tentang jasa pembuatan website.';
+      let copyTimer = null;
+
+      if (copyBtn && copyFeedback) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(openingMsg);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = openingMsg;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            copyFeedback.textContent = 'Pesan pembuka berhasil disalin.';
+          } catch (_) {
+            copyFeedback.textContent = 'Gagal menyalin otomatis. Silakan gunakan tombol WhatsApp.';
+          }
+          copyFeedback.classList.add('is-visible');
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => copyFeedback.classList.remove('is-visible'), 2600);
+        });
+      }
     })();
   </script>
 </body>
