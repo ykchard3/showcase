@@ -1,356 +1,270 @@
-// NESCAFÉ Ice Black Interactive Showcase Script
-import { initCan3D } from "./can3d.js";
+/* ============================================================
+   NESCAFÉ Ice Black — Scroll-Scrubbed Canvas Image Sequence
+   120 WebP frames (848x480) • Progressive Preload • Lerp Smooth
+   ============================================================ */
 
-const FLAVOR_DATA = {
-  roast: {
-    badge: "KARAKTER UTAMA",
-    title: "Intensitas Dark Roast",
-    desc: "Biji kopi dipanggang hingga tingkat gelap yang terukur untuk mengunci karakter pahit-manis alami dan warna hitam pekat yang ikonik.",
-    meters: { body: 85, chill: 92, aroma: 88, finish: 80 },
-    notes: ["Dark Cocoa", "Toasted Caramel", "Crisp Roast"],
-  },
-  crisp: {
-    badge: "COLD-READY FORMULA",
-    title: "Sensasi Dingin Segar",
-    desc: "Diracik khusus untuk suhu rendah sehingga rasa kopinya tetap tajam dan tidak terasa hambar meski disajikan bersama es batu penuh.",
-    meters: { body: 78, chill: 96, aroma: 84, finish: 91 },
-    notes: ["Mineral Ice", "Clean Espresso", "Cooling Finish"],
-  },
-  aroma: {
-    badge: "AROMATIK PANGGANG",
-    title: "Aroma Biji Panggang",
-    desc: "Sentuhan wangi kopi panggang klasik yang hangat berpadu dengan sensasi dingin yang menyegarkan sejak tegukan pertama.",
-    meters: { body: 83, chill: 87, aroma: 95, finish: 84 },
-    notes: ["Roasted Bean", "Smoky Sweet", "Nutty Espresso"],
-  },
-  finish: {
-    badge: "AFTERTASTE RINGAN",
-    title: "Clean & Smooth Finish",
-    desc: "Menghilangkan rasa berat di lidah sehingga cocok dinikmati kapan saja — baik saat kerja fokus maupun bersantai di sore hari.",
-    meters: { body: 76, chill: 90, aroma: 85, finish: 94 },
-    notes: ["Smooth Dark", "Light Body", "Zero Clutter"],
-  },
-};
+(() => {
+  const FRAME_COUNT = 120;
+  const FRAME_DIR = "frames";
+  const LERP_FACTOR = 0.12;
+  const EPSILON = 0.004;
 
-const SERVING_MODES = {
-  chilled: {
-    temp: "4°C",
-    time: "Dingin Kulkas • 2 Jam",
-    tag: "PRAKTIS & CEPAT",
-    title: "Buka & Teguk Langsung pada 4°C",
-    desc: "Simpan kaleng di rak kulkas hingga embun dingin menyelimuti bodi kaleng. Anda akan mendapatkan rasa kopi hitam paling pekat tanpa pengenceran es.",
-    moment: "Perjalanan & Sebelum Meeting",
-    profile: "Pekat, Tajam, & Beraroma",
-  },
-  ontherocks: {
-    temp: "2°C",
-    time: "Gelas + Es Batu Penuh",
-    tag: "GAYA KAFE",
-    title: "Tuang di Atas Es Batu Kristal",
-    desc: "Siapkan gelas tinggi berisi es batu, lalu tuang perlahan NESCAFÉ Ice Black. Es yang mencair perlahan menghasilkan sensasi ringan ala iced Americano.",
-    moment: "Santai Sore & Teman Camilan",
-    profile: "Ekstra Segar, Ringan, & Crisp",
-  },
-  focus: {
-    temp: "3°C",
-    time: "Chill + Tumbler Insulated",
-    tag: "PRODUKTIVITAS",
-    title: "Cold Focus Untuk Kerja Panjang",
-    desc: "Tuang ke tumbler dingin agar suhu rendah bertahan lebih lama di meja kerja Anda. Menjaga konsentrasi tanpa perlu menyeduh ulang.",
-    moment: "Deep Work, Ngoding, & Belajar",
-    profile: "Stabil, Bersih, & Menyegarkan",
-  },
-};
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const effectiveLerp = prefersReducedMotion ? 1 : LERP_FACTOR;
 
-// Navbar scroll state & mobile drawer
-const navbar = document.getElementById("navbar");
-const menuToggle = document.getElementById("menuToggle");
-const mobileMenu = document.getElementById("mobileMenu");
+  const scrolly = document.getElementById("scrolly");
+  const canvas = document.getElementById("sequenceCanvas");
+  const progressFill = document.getElementById("progressFill");
+  const beats = Array.from(document.querySelectorAll(".beat"));
 
-window.addEventListener("scroll", () => {
-  navbar.classList.toggle("is-scrolled", window.scrollY > 24);
-});
+  if (!scrolly || !canvas) return;
 
-menuToggle?.addEventListener("click", () => {
-  mobileMenu.classList.toggle("is-open");
-});
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) return;
 
-mobileMenu?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => mobileMenu.classList.remove("is-open"));
-});
+  const frames = new Array(FRAME_COUNT);
+  const loaded = new Array(FRAME_COUNT).fill(false);
 
-// Initialize interactive 3D Can Viewer in Hero
-initCan3D({
-  mountEl: document.getElementById("can3dMount"),
-  showcaseEl: document.getElementById("canShowcase"),
-  fallbackImgEl: document.getElementById("canImg"),
-  autoRotateBtn: document.getElementById("toggleAutoRotateBtn"),
-  flipBackBtn: document.getElementById("flipBackBtn"),
-  resetViewBtn: document.getElementById("resetViewBtn"),
-});
+  let currentFrameFloat = 0;
+  let targetFrameFloat = 0;
+  let lastDrawnIndex = -1;
+  let rafId = null;
 
-// Ambient Coffee Bean & Ice Mist Canvas in Hero
-const canvas = document.getElementById("coffeeCanvas");
-if (canvas) {
-  const ctx = canvas.getContext("2d");
-  let particles = [];
+  let viewW = 0;
+  let viewH = 0;
+  let dpr = 1;
 
-  const resize = () => {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
+  const getFrameSrc = (index) => {
+    const num = String(index + 1).padStart(4, "0");
+    return `${FRAME_DIR}/frame_${num}.webp`;
   };
-  resize();
-  window.addEventListener("resize", resize);
 
-  for (let i = 0; i < 34; i++) {
-    particles.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: 1.2 + Math.random() * 2.6,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: -0.15 - Math.random() * 0.35,
-      isWarm: Math.random() > 0.35,
-      alpha: 0.15 + Math.random() * 0.45,
-    });
-  }
+  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
-  const animate = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.y < -10) {
-        p.y = canvas.height + 10;
-        p.x = Math.random() * canvas.width;
-      }
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.isWarm
-        ? `rgba(214, 152, 90, ${p.alpha})`
-        : `rgba(219, 227, 236, ${p.alpha * 0.65})`;
-      ctx.fill();
+  const smoothstep = (edge0, edge1, x) => {
+    const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  // Compute opacity envelope for fade-in -> hold -> fade-out
+  const beatOpacity = (progress, fadeInStart, fadeInEnd, fadeOutStart, fadeOutEnd) => {
+    if (progress < fadeInStart || progress > fadeOutEnd) return 0;
+    if (progress < fadeInEnd) return smoothstep(fadeInStart, fadeInEnd, progress);
+    if (progress > fadeOutStart) return 1 - smoothstep(fadeOutStart, fadeOutEnd, progress);
+    return 1;
+  };
+
+  const resizeCanvas = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    viewW = Math.max(1, Math.round(rect.width || window.innerWidth));
+    viewH = Math.max(1, Math.round(rect.height || window.innerHeight));
+
+    canvas.width = Math.round(viewW * dpr);
+    canvas.height = Math.round(viewH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Force redraw on resize
+    lastDrawnIndex = -1;
+    drawFrame(Math.round(currentFrameFloat));
+  };
+
+  const findNearestLoadedFrame = (targetIdx) => {
+    if (loaded[targetIdx]) return targetIdx;
+    for (let offset = 1; offset < FRAME_COUNT; offset++) {
+      const lower = targetIdx - offset;
+      const upper = targetIdx + offset;
+      if (lower >= 0 && loaded[lower]) return lower;
+      if (upper < FRAME_COUNT && loaded[upper]) return upper;
     }
-    requestAnimationFrame(animate);
+    return -1;
   };
-  animate();
-}
 
-// Flavor Profile Tabs
-const flavorTabs = document.querySelectorAll(".flavor-tab");
-flavorTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    flavorTabs.forEach((t) => t.classList.remove("is-active"));
-    tab.classList.add("is-active");
-    const data = FLAVOR_DATA[tab.dataset.flavor];
-    if (!data) return;
+  const drawFrame = (requestedIndex) => {
+    const idx = clamp(Math.round(requestedIndex), 0, FRAME_COUNT - 1);
+    const readyIdx = findNearestLoadedFrame(idx);
+    if (readyIdx === -1) return;
 
-    document.getElementById("flavorBadge").textContent = data.badge;
-    document.getElementById("flavorTitle").textContent = data.title;
-    document.getElementById("flavorDesc").textContent = data.desc;
+    const img = frames[readyIdx];
+    if (!img || !img.naturalWidth) return;
 
-    document.getElementById("mBodyVal").textContent = `${data.meters.body}%`;
-    document.getElementById("mBodyFill").style.width = `${data.meters.body}%`;
+    // Avoid redundant repaint when same frame is already drawn
+    if (readyIdx === lastDrawnIndex) return;
+    lastDrawnIndex = readyIdx;
 
-    document.getElementById("mChillVal").textContent = `${data.meters.chill}%`;
-    document.getElementById("mChillFill").style.width = `${data.meters.chill}%`;
+    // Fill seamless #09090B backdrop
+    ctx.fillStyle = "#09090B";
+    ctx.fillRect(0, 0, viewW, viewH);
 
-    document.getElementById("mAromaVal").textContent = `${data.meters.aroma}%`;
-    document.getElementById("mAromaFill").style.width = `${data.meters.aroma}%`;
+    const imgRatio = img.naturalWidth / img.naturalHeight;
+    const viewRatio = viewW / viewH;
+    const isPortrait = viewW < viewH || viewRatio < 0.92;
 
-    document.getElementById("mFinishVal").textContent = `${data.meters.finish}%`;
-    document.getElementById("mFinishFill").style.width = `${data.meters.finish}%`;
+    let drawW;
+    let drawH;
+    let drawX;
+    let drawY;
 
-    const notesEl = document.getElementById("flavorNotes");
-    notesEl.innerHTML = data.notes.map((n) => `<span class="chip">${n}</span>`).join("");
-  });
-});
-
-// Serving Mode Switcher
-const serveButtons = document.querySelectorAll(".serve-btn");
-serveButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    serveButtons.forEach((b) => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    const mode = SERVING_MODES[btn.dataset.serve];
-    if (!mode) return;
-
-    document.getElementById("serveTemp").textContent = mode.temp;
-    document.getElementById("serveChillTime").textContent = mode.time;
-    document.getElementById("serveTag").textContent = mode.tag;
-    document.getElementById("serveTitle").textContent = mode.title;
-    document.getElementById("serveDesc").textContent = mode.desc;
-    document.getElementById("serveMoment").textContent = mode.moment;
-    document.getElementById("serveProfile").textContent = mode.profile;
-  });
-});
-
-// FAQ Accordion
-document.querySelectorAll(".faq-question").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const item = btn.closest(".faq-item");
-    const wasOpen = item.classList.contains("is-open");
-    document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("is-open"));
-    if (!wasOpen) item.classList.add("is-open");
-  });
-});
-
-// Cart Drawer & Toast
-const cart = new Map();
-const cartDrawer = document.getElementById("cartDrawer");
-const drawerBackdrop = document.getElementById("drawerBackdrop");
-const cartCountEl = document.getElementById("cartCount");
-const cartItemsEl = document.getElementById("cartItems");
-const cartTotalEl = document.getElementById("cartTotal");
-const checkoutBtn = document.getElementById("checkoutBtn");
-const toastEl = document.getElementById("toast");
-
-const formatRupiah = (n) => "Rp " + n.toLocaleString("id-ID");
-
-let toastTimer;
-const showToast = (msg) => {
-  toastEl.textContent = msg;
-  toastEl.classList.add("is-visible");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
-};
-
-const openCart = () => {
-  cartDrawer.classList.add("is-open");
-  drawerBackdrop.classList.add("is-open");
-};
-
-const closeCart = () => {
-  cartDrawer.classList.remove("is-open");
-  drawerBackdrop.classList.remove("is-open");
-};
-
-document.getElementById("openCartBtn")?.addEventListener("click", openCart);
-document.getElementById("closeCartBtn")?.addEventListener("click", closeCart);
-drawerBackdrop?.addEventListener("click", closeCart);
-
-const renderCart = () => {
-  let totalCount = 0;
-  let totalPrice = 0;
-
-  if (cart.size === 0) {
-    cartItemsEl.innerHTML = `<p class="cart-empty">Keranjang masih kosong. Pilih paket favorit Anda!</p>`;
-    cartCountEl.textContent = "0";
-    cartTotalEl.textContent = "Rp 0";
-    checkoutBtn.disabled = true;
-    return;
-  }
-
-  let html = "";
-  cart.forEach((item) => {
-    totalCount += item.qty;
-    totalPrice += item.price * item.qty;
-    html += `
-      <div class="cart-item">
-        <div>
-          <h4>${item.name}</h4>
-          <small>${formatRupiah(item.price)} × ${item.qty}</small>
-        </div>
-        <div class="qty-controls">
-          <button class="qty-btn" data-action="dec" data-id="${item.id}" aria-label="Kurangi">−</button>
-          <span>${item.qty}</span>
-          <button class="qty-btn" data-action="inc" data-id="${item.id}" aria-label="Tambah">+</button>
-        </div>
-      </div>
-    `;
-  });
-
-  cartItemsEl.innerHTML = html;
-  cartCountEl.textContent = String(totalCount);
-  cartTotalEl.textContent = formatRupiah(totalPrice);
-  checkoutBtn.disabled = false;
-};
-
-document.querySelectorAll(".add-to-cart").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const { id, name, price } = btn.dataset;
-    const numericPrice = Number(price);
-    const existing = cart.get(id);
-    if (existing) {
-      existing.qty += 1;
+    if (isPortrait) {
+      // Contain on portrait/mobile so the can stays completely intact & centered
+      if (viewRatio > imgRatio) {
+        drawH = viewH;
+        drawW = drawH * imgRatio;
+      } else {
+        drawW = viewW;
+        drawH = drawW / imgRatio;
+      }
+      drawX = (viewW - drawW) / 2;
+      // Nudge slightly upward on tall mobile screens to leave airy room for overlay text at bottom
+      drawY = (viewH - drawH) * 0.42;
     } else {
-      cart.set(id, { id, name, price: numericPrice, qty: 1 });
-    }
-    renderCart();
-    showToast(`Ditambahkan: ${name}`);
-  });
-});
-
-cartItemsEl?.addEventListener("click", (e) => {
-  const btn = e.target.closest(".qty-btn");
-  if (!btn) return;
-  const { action, id } = btn.dataset;
-  const item = cart.get(id);
-  if (!item) return;
-
-  if (action === "inc") item.qty += 1;
-  if (action === "dec") {
-    item.qty -= 1;
-    if (item.qty <= 0) cart.delete(id);
-  }
-  renderCart();
-});
-
-checkoutBtn?.addEventListener("click", () => {
-  showToast("Simulasi pesanan berhasil! Terima kasih sudah mencoba showcase NESCAFÉ Ice Black.");
-  cart.clear();
-  renderCart();
-  closeCart();
-});
-
-// Smooth Scroll (Lenis) & Scroll Reveal Observer
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-let lenis = null;
-if (!prefersReducedMotion && typeof window.Lenis !== "undefined") {
-  lenis = new window.Lenis({
-    duration: 1.15,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-  });
-
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
-
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (e) => {
-      const href = anchor.getAttribute("href");
-      if (!href || href === "#") return;
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        lenis.scrollTo(target, { offset: -74 });
+      // Cover on desktop/landscape for full-bleed cinematic framing
+      if (viewRatio > imgRatio) {
+        drawW = viewW;
+        drawH = drawW / imgRatio;
+      } else {
+        drawH = viewH;
+        drawW = drawH * imgRatio;
       }
-    });
-  });
-}
-
-const revealEls = document.querySelectorAll("[data-reveal]");
-if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-  revealEls.forEach((el) => el.classList.add("is-visible"));
-} else {
-  const revealObserver = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        obs.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-  );
-
-  revealEls.forEach((el) => {
-    if (el.dataset.stagger !== undefined) {
-      el.style.transitionDelay = `${Number(el.dataset.stagger) * 70}ms`;
+      drawX = (viewW - drawW) / 2;
+      drawY = (viewH - drawH) / 2;
     }
-    revealObserver.observe(el);
-  });
-}
+
+    ctx.drawImage(img, drawX, drawY, drawW, drawH);
+  };
+
+  const updateOverlays = (progress) => {
+    if (progressFill) {
+      progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    // 0% – 15% Opening
+    if (beats[0]) {
+      const op = progress <= 0.08 ? 1 : 1 - smoothstep(0.08, 0.16, progress);
+      const y = smoothstep(0.06, 0.16, progress) * -20;
+      beats[0].style.opacity = op.toFixed(3);
+      beats[0].style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+    }
+
+    // 25% – 45% Step 1: Biji Kopi Pilihan
+    if (beats[1]) {
+      const op = beatOpacity(progress, 0.22, 0.28, 0.42, 0.48);
+      const enter = 1 - smoothstep(0.22, 0.3, progress);
+      const exit = smoothstep(0.42, 0.48, progress);
+      const y = enter * 20 - exit * 16;
+      beats[1].style.opacity = op.toFixed(3);
+      beats[1].style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+    }
+
+    // 52% – 72% Step 2: Sensasi Ice Black
+    if (beats[2]) {
+      const op = beatOpacity(progress, 0.5, 0.55, 0.69, 0.75);
+      const enter = 1 - smoothstep(0.5, 0.57, progress);
+      const exit = smoothstep(0.69, 0.75, progress);
+      const y = enter * 20 - exit * 16;
+      beats[2].style.opacity = op.toFixed(3);
+      beats[2].style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+    }
+
+    // 78% – 96% Step 3: Siap Kapan Saja
+    if (beats[3]) {
+      const op = beatOpacity(progress, 0.76, 0.81, 0.93, 0.99);
+      const enter = 1 - smoothstep(0.76, 0.83, progress);
+      const exit = smoothstep(0.93, 0.99, progress);
+      const y = enter * 20 - exit * 16;
+      beats[3].style.opacity = op.toFixed(3);
+      beats[3].style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+    }
+  };
+
+  const getScrollProgress = () => {
+    const rect = scrolly.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const totalScrollable = Math.max(1, rect.height - vh);
+    return clamp(-rect.top / totalScrollable, 0, 1);
+  };
+
+  const tick = () => {
+    const diff = targetFrameFloat - currentFrameFloat;
+    if (effectiveLerp >= 1 || Math.abs(diff) < EPSILON) {
+      currentFrameFloat = targetFrameFloat;
+      rafId = null;
+    } else {
+      currentFrameFloat += diff * effectiveLerp;
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    const smoothedProgress = currentFrameFloat / (FRAME_COUNT - 1);
+    drawFrame(currentFrameFloat);
+    updateOverlays(smoothedProgress);
+  };
+
+  const onScroll = () => {
+    const progress = getScrollProgress();
+    targetFrameFloat = progress * (FRAME_COUNT - 1);
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+  };
+
+  // Smart progressive preload:
+  // 1. Load frame 0 immediately for instant first paint
+  // 2. Load evenly spaced key frames (every 6th) for quick scrubbing
+  // 3. Fill remaining frames in small concurrent batches
+  const loadFrame = (index) =>
+    new Promise((resolve) => {
+      if (frames[index]) {
+        resolve(index);
+        return;
+      }
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        loaded[index] = true;
+        // If this loaded frame matches current target better, repaint cleanly
+        if (Math.abs(index - Math.round(currentFrameFloat)) <= 2) {
+          lastDrawnIndex = -1;
+          drawFrame(currentFrameFloat);
+        }
+        resolve(index);
+      };
+      img.onerror = () => resolve(index);
+      img.src = getFrameSrc(index);
+      frames[index] = img;
+    });
+
+  const startPreload = async () => {
+    // Immediate first frame
+    await loadFrame(0);
+    resizeCanvas();
+
+    // Build priority order: every 6th frame first, then the rest sequentially
+    const priority = [];
+    const rest = [];
+    for (let i = 1; i < FRAME_COUNT; i++) {
+      if (i % 6 === 0) priority.push(i);
+      else rest.push(i);
+    }
+    const queue = [...priority, ...rest];
+
+    // Load in gentle concurrent batches of 6 so scrolling stays buttery smooth
+    const BATCH_SIZE = 6;
+    for (let i = 0; i < queue.length; i += BATCH_SIZE) {
+      const batch = queue.slice(i, i + BATCH_SIZE);
+      await Promise.all(batch.map(loadFrame));
+    }
+  };
+
+  // Initialize
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Sync initial scroll position if reloaded mid-page
+  const initialProgress = getScrollProgress();
+  currentFrameFloat = initialProgress * (FRAME_COUNT - 1);
+  targetFrameFloat = currentFrameFloat;
+  updateOverlays(initialProgress);
+
+  startPreload();
+})();

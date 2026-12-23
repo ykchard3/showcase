@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>NESCAFÉ Ice Black — TikTok Motion Promo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-espresso: #0b0705;
+      --bg-cream: #faf6f0;
+      --crema: #d6985a;
+      --crema-light: #f0c99a;
+      --nescafe-red: #d91e24;
+      --text-main: #f6f1eb;
+      --text-dark: #160e09;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg-espresso);
+      font-family: "Outfit", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg-cream);
+    }
+
+    /* Architectural Grid Overlay */
+    .grid-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .grid-line-v {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: rgba(214, 152, 90, 0.22);
+    }
+    .grid-line-h {
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: rgba(214, 152, 90, 0.22);
+    }
+
+    /* Ambient Glows */
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Scenes */
+    .scene {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Scene 1: Light Grid & Star Crosshair */
+    #scene1 {
+      background: var(--bg-cream);
+      color: var(--text-dark);
+    }
+    .star-wrap {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .star-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .s1-text-box {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 70px;
+    }
+    .s1-kicker {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--nescafe-red);
+      margin-bottom: 26px;
+    }
+    .s1-headline {
+      font-size: 96px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+    }
+    .s1-pill {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 18px 46px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d91e24, #9c1116);
+      color: #fff;
+      font-size: 74px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      box-shadow: 0 24px 60px rgba(217, 30, 36, 0.35);
+    }
+
+    /* Scene 2: Dark Espresso Drop + Can + Orbiting Beans */
+    #scene2 {
+      background: radial-gradient(circle at 50% 42%, #2b160b 0%, #0b0705 68%);
+      color: var(--text-main);
+    }
+    .s2-ring {
+      position: absolute;
+      width: 760px;
+      height: 760px;
+      border-radius: 50%;
+      border: 2px dashed rgba(214, 152, 90, 0.32);
+    }
+    .s2-can {
+      position: relative;
+      width: 540px;
+      height: auto;
+      z-index: 8;
+      filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.85));
+    }
+    .orbit-item {
+      position: absolute;
+      z-index: 9;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,0.65));
+    }
+    .s2-title-top {
+      position: absolute;
+      top: 170px;
+      text-align: center;
+      font-size: 86px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+    }
+    .s2-title-bottom {
+      position: absolute;
+      bottom: 180px;
+      text-align: center;
+      font-size: 86px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      background: linear-gradient(135deg, #fff 15%, #f0c99a 65%, #d6985a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scene 3: Radial Spec Wheel + Big Counter */
+    #scene3 {
+      background: radial-gradient(circle at 50% 30%, #1c1009 0%, #090604 75%);
+      color: var(--text-main);
+    }
+    .wheel-container {
+      position: relative;
+      width: 920px;
+      height: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -120px;
+    }
+    .wheel-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(214, 152, 90, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-badge {
+      position: absolute;
+      padding: 18px 34px;
+      border-radius: 999px;
+      background: rgba(29, 18, 12, 0.92);
+      border: 2px solid rgba(214, 152, 90, 0.45);
+      color: var(--crema-light);
+      font-size: 32px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    }
+    .wheel-center {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(217,30,36,0.92), rgba(145,16,20,0.95));
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 90px rgba(217, 30, 36, 0.55);
+      border: 3px solid rgba(255,255,255,0.25);
+    }
+    .wheel-center small {
+      font-size: 26px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+    .wheel-center strong {
+      font-size: 98px;
+      font-weight: 900;
+      line-height: 1;
+      margin-top: 6px;
+    }
+    .s3-stats {
+      position: absolute;
+      bottom: 160px;
+      width: 880px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .s3-stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(214, 152, 90, 0.25);
+      border-radius: 32px;
+      padding: 36px 40px;
+      backdrop-filter: blur(18px);
+    }
+    .s3-stat-num {
+      font-size: 74px;
+      font-weight: 900;
+      color: var(--crema-light);
+      line-height: 1;
+    }
+    .s3-stat-label {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 26px;
+      color: #b8a799;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* Scene 4: Glassmorphic Floating Cards + Tilted Can */
+    #scene4 {
+      background: linear-gradient(165deg, #120b07 0%, #24130a 50%, #0b0705 100%);
+      color: var(--text-main);
+    }
+    .s4-header {
+      position: absolute;
+      top: 140px;
+      text-align: center;
+      width: 900px;
+    }
+    .s4-eyebrow {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.24em;
+      color: var(--crema);
+      font-weight: 700;
+    }
+    .s4-title {
+      font-size: 82px;
+      font-weight: 800;
+      line-height: 1.08;
+      margin-top: 14px;
+    }
+    .s4-title em {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--crema-light);
+      font-size: 94px;
+    }
+    .s4-cards {
+      position: absolute;
+      bottom: 180px;
+      width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      z-index: 12;
+    }
+    .glass-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 36px 44px;
+      border-radius: 34px;
+      background: rgba(29, 18, 12, 0.82);
+      border: 2px solid rgba(214, 152, 90, 0.35);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(20px);
+    }
+    .glass-card-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .glass-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(214,152,90,0.28), rgba(217,30,36,0.25));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+    .glass-card h3 {
+      font-size: 38px;
+      font-weight: 700;
+    }
+    .glass-card p {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 25px;
+      color: #b8a799;
+      margin-top: 4px;
+    }
+    .glass-score {
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--crema-light);
+    }
+
+    /* Scene 5: High-Contrast Flash Cut + Toast */
+    #scene5 {
+      background: #d91e24;
+      color: #fff;
+    }
+    .s5-big {
+      font-size: 132px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .s5-toast {
+      position: absolute;
+      bottom: 260px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 44px;
+      border-radius: 28px;
+      background: rgba(11, 7, 5, 0.92);
+      border: 2px solid rgba(240, 201, 154, 0.45);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    }
+    .s5-toast-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 20px #22c55e;
+    }
+    .s5-toast-text strong {
+      display: block;
+      font-size: 32px;
+      color: #fff;
+    }
+    .s5-toast-text span {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 24px;
+      color: var(--crema-light);
+    }
+
+    /* Scene 6: Clean Brand Lockup Outro */
+    #scene6 {
+      background: var(--bg-cream);
+      color: var(--text-dark);
+    }
+    .s6-logo {
+      width: 440px;
+      height: auto;
+      margin-bottom: 18px;
+    }
+    .s6-tag {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.36em;
+      color: var(--nescafe-red);
+      margin-bottom: 40px;
+    }
+    .s6-can {
+      width: 420px;
+      height: auto;
+      filter: drop-shadow(0 32px 60px rgba(22, 14, 9, 0.28));
+      margin-bottom: 44px;
+    }
+    .s6-cta {
+      padding: 26px 64px;
+      border-radius: 999px;
+      background: #160e09;
+      color: #faf6f0;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 24px 50px rgba(22, 14, 9, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- Architectural Grid -->
+    <div class="grid-layer" id="gridLayer">
+      <div class="grid-line-v" style="left: 25%"></div>
+      <div class="grid-line-v" style="left: 50%"></div>
+      <div class="grid-line-v" style="left: 75%"></div>
+      <div class="grid-line-h" style="top: 25%"></div>
+      <div class="grid-line-h" style="top: 50%"></div>
+      <div class="grid-line-h" style="top: 75%"></div>
+    </div>
+
+    <!-- SCENE 1 -->
+    <section class="scene" id="scene1">
+      <div class="star-wrap" id="s1StarWrap">
+        <svg class="star-svg" viewBox="0 0 200 200">
+          <path d="M100 0 C104 82, 118 96, 200 100 C118 104, 104 118, 100 200 C96 118, 82 104, 0 100 C82 96, 96 82, 100 0 Z"
+                fill="none" stroke="#d91e24" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="s1-text-box">
+        <div class="s1-kicker" id="s1Kicker">NESCAFÉ • READY TO DRINK</div>
+        <div class="s1-headline" id="s1Line1">What if your<br/>coffee was</div>
+        <div class="s1-pill" id="s1Pill">ICE BLACK?</div>
+      </div>
+    </section>
+
+    <!-- SCENE 2 -->
+    <section class="scene" id="scene2">
+      <div class="glow" style="width:720px;height:720px;background:rgba(214,152,90,0.22);top:540px;left:180px;"></div>
+      <div class="s2-ring" id="s2Ring"></div>
+      <div class="s2-title-top" id="s2Top">HITAM PEKAT.</div>
+      <img src="assets/can-cutout.png" alt="NESCAFÉ Ice Black" class="s2-can" id="s2Can" />
+      <img src="assets/bean-accent.png" alt="" class="orbit-item" id="s2Bean1" style="width:140px;" />
+      <img src="assets/bean-accent.png" alt="" class="orbit-item" id="s2Bean2" style="width:110px;" />
+      <img src="assets/ice-accent.png" alt="" class="orbit-item" id="s2Ice1" style="width:150px;" />
+      <img src="assets/ice-accent.png" alt="" class="orbit-item" id="s2Ice2" style="width:120px;" />
+      <div class="s2-title-bottom" id="s2Bot">DINGIN MAKSIMAL.</div>
+    </section>
+
+    <!-- SCENE 3 -->
+    <section class="scene" id="scene3">
+      <div class="glow" style="width:820px;height:820px;background:rgba(217,30,36,0.18);top:300px;left:130px;"></div>
+      <div class="wheel-container" id="s3Wheel">
+        <div class="wheel-ring" style="width:860px;height:860px;"></div>
+        <div class="wheel-ring" style="width:620px;height:620px;border-style:dashed;"></div>
+        <div class="wheel-badge" id="wb0">🔥 DARK ROAST 4/5</div>
+        <div class="wheel-badge" id="wb1">❄️ 4°C ICE COLD</div>
+        <div class="wheel-badge" id="wb2">🥫 220 ML CAN</div>
+        <div class="wheel-badge" id="wb3">🍫 DARK COCOA</div>
+        <div class="wheel-badge" id="wb4">✨ CLEAN FINISH</div>
+        <div class="wheel-center" id="s3Center">
+          <small>STRENGTH</small>
+          <strong>4 / 5</strong>
+        </div>
+      </div>
+      <div class="s3-stats" id="s3Stats">
+        <div class="s3-stat-card">
+          <div class="s3-stat-num" id="statRoast">0%</div>
+          <div class="s3-stat-label">Intensitas Dark Roast</div>
+        </div>
+        <div class="s3-stat-card">
+          <div class="s3-stat-num" id="statChill">0%</div>
+          <div class="s3-stat-label">Sensasi Dingin Segar</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4 -->
+    <section class="scene" id="scene4">
+      <div class="glow" style="width:760px;height:760px;background:rgba(214,152,90,0.18);top:420px;left:160px;"></div>
+      <div class="s4-header" id="s4Header">
+        <div class="s4-eyebrow">ANATOMI RASA</div>
+        <div class="s4-title">Karakter <em>Roasted</em><br/>yang Seimbang</div>
+      </div>
+      <img src="assets/can-cutout.png" alt="" id="s4Can" style="position:absolute;top:430px;width:420px;z-index:8;filter:drop-shadow(0 36px 70px rgba(0,0,0,0.85));" />
+      <div class="s4-cards">
+        <div class="glass-card" id="gc1">
+          <div class="glass-card-left">
+            <div class="glass-icon">☕</div>
+            <div><h3>Deep Roasted Beans</h3><p>Aroma panggang autentik</p></div>
+          </div>
+          <div class="glass-score">85%</div>
+        </div>
+        <div class="glass-card" id="gc2">
+          <div class="glass-card-left">
+            <div class="glass-icon">❄️</div>
+            <div><h3>Ice-Cold Crisp</h3><p>Segar seketika di 4°C</p></div>
+          </div>
+          <div class="glass-score">95%</div>
+        </div>
+        <div class="glass-card" id="gc3">
+          <div class="glass-card-left">
+            <div class="glass-icon">✨</div>
+            <div><h3>Clean &amp; Smooth</h3><p>Dark cocoa &amp; roasted caramel</p></div>
+          </div>
+          <div class="glass-score">90%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5 -->
+    <section class="scene" id="scene5">
+      <div class="s5-big" id="s5Text">READY TO<br/>DRINK.</div>
+      <div class="s5-toast" id="s5Toast">
+        <div class="s5-toast-dot"></div>
+        <div class="s5-toast-text">
+          <strong>NESCAFÉ Ice Black • 220ml</strong>
+          <span>Dingin maksimal — Siap dinikmati ✓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6 -->
+    <section class="scene" id="scene6">
+      <img src="assets/logo-transparent.png" alt="NESCAFÉ" class="s6-logo" id="s6Logo" />
+      <div class="s6-tag" id="s6Tag">ICE BLACK</div>
+      <img src="assets/can-cutout.png" alt="NESCAFÉ Ice Black" class="s6-can" id="s6Can" />
+      <div class="s6-cta" id="s6Cta">Hitam Pekat. Dingin Maksimal.</div>
+    </section>
+  </div>
+
+  <script>
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const invLerp = (a, b, v) => clamp((v - a) / (b - a));
+    const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+    const easeOutBack = t => {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      const x = clamp(t);
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    };
+    const easeInOutCubic = t => {
+      const x = clamp(t);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+
+    const scenes = [
+      document.getElementById("scene1"),
+      document.getElementById("scene2"),
+      document.getElementById("scene3"),
+      document.getElementById("scene4"),
+      document.getElementById("scene5"),
+      document.getElementById("scene6"),
+    ];
+
+    window.DURATION = 14.0;
+
+    window.setTime = function(t) {
+      scenes.forEach(s => { s.style.opacity = 0; });
+
+      // SCENE 1: 0.00 - 2.00s
+      if (t < 2.15) {
+        const s1 = scenes[0];
+        const fadeOut = t > 1.85 ? 1 - invLerp(1.85, 2.15, t) : 1;
+        s1.style.opacity = fadeOut;
+
+        const pStar = easeOutCubic(invLerp(0.0, 0.9, t));
+        const starScale = lerp(0.15, 2.8, pStar);
+        const starRot = lerp(-45, 90, easeInOutCubic(invLerp(0, 2.0, t)));
+        document.getElementById("s1StarWrap").style.transform = `scale(${starScale}) rotate(${starRot}deg)`;
+        document.getElementById("s1StarWrap").style.opacity = 1 - invLerp(1.2, 1.9, t) * 0.6;
+
+        const pKicker = easeOutCubic(invLerp(0.15, 0.55, t));
+        document.getElementById("s1Kicker").style.opacity = pKicker;
+        document.getElementById("s1Kicker").style.transform = `translateY(${lerp(24, 0, pKicker)}px)`;
+
+        const pL1 = easeOutCubic(invLerp(0.35, 0.85, t));
+        document.getElementById("s1Line1").style.opacity = pL1;
+        document.getElementById("s1Line1").style.transform = `translateY(${lerp(40, 0, pL1)}px)`;
+
+        const pPill = easeOutBack(invLerp(0.85, 1.35, t));
+        document.getElementById("s1Pill").style.opacity = clamp(invLerp(0.85, 1.05, t));
+        document.getElementById("s1Pill").style.transform = `scale(${lerp(0.65, 1, pPill)})`;
+      }
+
+      // SCENE 2: 1.85 - 4.00s
+      if (t >= 1.85 && t < 4.15) {
+        const s2 = scenes[1];
+        const fadeIn = invLerp(1.85, 2.15, t);
+        const fadeOut = t > 3.85 ? 1 - invLerp(3.85, 4.15, t) : 1;
+        s2.style.opacity = Math.min(fadeIn, fadeOut);
+
+        const local = t - 1.85;
+        const pCan = easeOutBack(invLerp(0.05, 0.65, local));
+        const floatY = Math.sin(local * 4.5) * 14;
+        const tilt = lerp(-14, 6, easeInOutCubic(invLerp(0.2, 2.0, local)));
+        document.getElementById("s2Can").style.transform = `translateY(${lerp(220, 0, pCan) + floatY}px) scale(${lerp(0.6, 1.02, pCan)}) rotate(${tilt}deg)`;
+
+        document.getElementById("s2Ring").style.transform = `rotate(${local * 28}deg) scale(${lerp(0.7, 1.05, easeOutCubic(invLerp(0, 0.8, local)))})`;
+
+        const pTop = easeOutCubic(invLerp(0.15, 0.6, local));
+        document.getElementById("s2Top").style.opacity = pTop;
+        document.getElementById("s2Top").style.transform = `translateY(${lerp(-40, 0, pTop)}px)`;
+
+        const pBot = easeOutCubic(invLerp(0.45, 0.95, local));
+        document.getElementById("s2Bot").style.opacity = pBot;
+        document.getElementById("s2Bot").style.transform = `translateY(${lerp(40, 0, pBot)}px)`;
+
+        // Orbiting beans & ice
+        const orbitBase = local * 1.4;
+        const orbitItems = [
+          { id: "s2Bean1", angle: orbitBase + 0.3, rx: 330, ry: 220, rot: local * 65 },
+          { id: "s2Bean2", angle: orbitBase + 3.4, rx: 340, ry: 250, rot: -local * 50 },
+          { id: "s2Ice1",  angle: orbitBase + 1.8, rx: 320, ry: 270, rot: local * 40 },
+          { id: "s2Ice2",  angle: orbitBase + 5.0, rx: 310, ry: 210, rot: -local * 75 },
+        ];
+        orbitItems.forEach(item => {
+          const el = document.getElementById(item.id);
+          const x = Math.cos(item.angle) * item.rx;
+          const y = Math.sin(item.angle) * item.ry;
+          const s = easeOutBack(invLerp(0.1, 0.7, local));
+          el.style.transform = `translate(${x}px, ${y}px) rotate(${item.rot}deg) scale(${s})`;
+        });
+      }
+
+      // SCENE 3: 3.85 - 6.80s
+      if (t >= 3.85 && t < 6.95) {
+        const s3 = scenes[2];
+        const fadeIn = invLerp(3.85, 4.15, t);
+        const fadeOut = t > 6.65 ? 1 - invLerp(6.65, 6.95, t) : 1;
+        s3.style.opacity = Math.min(fadeIn, fadeOut);
+
+        const local = t - 3.85;
+        const rotAngle = local * 0.85;
+        const badges = ["wb0", "wb1", "wb2", "wb3", "wb4"];
+        badges.forEach((id, i) => {
+          const el = document.getElementById(id);
+          const a = rotAngle + (i * Math.PI * 2) / badges.length;
+          const r = 370;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          const pop = easeOutBack(invLerp(0.08 * i, 0.45 + 0.08 * i, local));
+          el.style.transform = `translate(${x}px, ${y}px) scale(${pop})`;
+        });
+
+        const pCenter = easeOutBack(invLerp(0.1, 0.6, local));
+        document.getElementById("s3Center").style.transform = `scale(${pCenter})`;
+
+        const pCount = easeOutCubic(invLerp(0.35, 1.5, local));
+        document.getElementById("statRoast").textContent = Math.round(lerp(0, 85, pCount)) + "%";
+        document.getElementById("statChill").textContent = Math.round(lerp(0, 95, pCount)) + "%";
+        document.getElementById("s3Stats").style.transform = `translateY(${lerp(60, 0, easeOutCubic(invLerp(0.2, 0.7, local)))}px)`;
+      }
+
+      // SCENE 4: 6.65 - 9.60s
+      if (t >= 6.65 && t < 9.75) {
+        const s4 = scenes[3];
+        const fadeIn = invLerp(6.65, 6.95, t);
+        const fadeOut = t > 9.45 ? 1 - invLerp(9.45, 9.75, t) : 1;
+        s4.style.opacity = Math.min(fadeIn, fadeOut);
+
+        const local = t - 6.65;
+        const pH = easeOutCubic(invLerp(0.05, 0.55, local));
+        document.getElementById("s4Header").style.opacity = pH;
+        document.getElementById("s4Header").style.transform = `translateY(${lerp(-35, 0, pH)}px)`;
+
+        const pCan = easeOutCubic(invLerp(0.1, 0.8, local));
+        document.getElementById("s4Can").style.transform = `translateY(${lerp(80, 0, pCan)}px) rotate(${lerp(-8, 5, local / 3.0)}deg)`;
+
+        ["gc1", "gc2", "gc3"].forEach((id, idx) => {
+          const el = document.getElementById(id);
+          const p = easeOutBack(invLerp(0.25 + idx * 0.22, 0.85 + idx * 0.22, local));
+          el.style.opacity = clamp(invLerp(0.25 + idx * 0.22, 0.5 + idx * 0.22, local));
+          el.style.transform = `translateY(${lerp(70, 0, p)}px) scale(${lerp(0.92, 1, p)})`;
+        });
+      }
+
+      // SCENE 5: 9.45 - 11.80s
+      if (t >= 9.45 && t < 11.95) {
+        const s5 = scenes[4];
+        const fadeIn = invLerp(9.45, 9.65, t);
+        const fadeOut = t > 11.65 ? 1 - invLerp(11.65, 11.95, t) : 1;
+        s5.style.opacity = Math.min(fadeIn, fadeOut);
+
+        const local = t - 9.45;
+        const txt = document.getElementById("s5Text");
+        if (local < 0.78) {
+          txt.innerHTML = "READY TO<br/>DRINK.";
+          txt.style.transform = `scale(${lerp(0.85, 1.05, easeOutCubic(invLerp(0, 0.6, local)))})`;
+        } else if (local < 1.56) {
+          txt.innerHTML = "ZERO<br/>WAIT.";
+          txt.style.transform = `scale(${lerp(0.88, 1.05, easeOutCubic(invLerp(0.78, 1.35, local)))})`;
+        } else {
+          txt.innerHTML = "4°C<br/>CHILL.";
+          txt.style.transform = `scale(${lerp(0.9, 1.08, easeOutCubic(invLerp(1.56, 2.1, local)))})`;
+        }
+
+        const pToast = easeOutBack(invLerp(0.55, 1.15, local));
+        document.getElementById("s5Toast").style.opacity = clamp(invLerp(0.55, 0.8, local));
+        document.getElementById("s5Toast").style.transform = `translateY(${lerp(90, 0, pToast)}px) scale(${lerp(0.9, 1, pToast)})`;
+      }
+
+      // SCENE 6: 11.65 - 14.00s
+      if (t >= 11.65) {
+        const s6 = scenes[5];
+        s6.style.opacity = invLerp(11.65, 11.95, t);
+        const local = t - 11.65;
+
+        const pLogo = easeOutCubic(invLerp(0.05, 0.55, local));
+        document.getElementById("s6Logo").style.opacity = pLogo;
+        document.getElementById("s6Logo").style.transform = `translateY(${lerp(-30, 0, pLogo)}px)`;
+
+        const pTag = easeOutCubic(invLerp(0.2, 0.65, local));
+        document.getElementById("s6Tag").style.opacity = pTag;
+
+        const pCan = easeOutBack(invLerp(0.25, 0.85, local));
+        document.getElementById("s6Can").style.transform = `scale(${lerp(0.75, 1.0, pCan)}) translateY(${Math.sin(local * 3) * 8}px)`;
+
+        const pCta = easeOutBack(invLerp(0.55, 1.05, local));
+        document.getElementById("s6Cta").style.opacity = clamp(invLerp(0.55, 0.8, local));
+        document.getElementById("s6Cta").style.transform = `scale(${lerp(0.85, 1, pCta)})`;
+      }
+    };
+
+    // Live browser preview loop when not driven externally
+    if (!window.__EXPORT_MODE__) {
+      let start = performance.now();
+      function loop(now) {
+        const t = ((now - start) / 1000) % window.DURATION;
+        window.setTime(t);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

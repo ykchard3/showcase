@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Silent Void × The Umbral Witch — Sakuga Fight Animation</title>
+  <style>
+    :root {
+      --bg: #07050c;
+      --panel: #110c1b;
+      --border: rgba(186, 118, 255, 0.22);
+      --crimson: #ff3355;
+      --violet: #b666ff;
+      --gold: #ffd479;
+      --text: #f3ecff;
+      --muted: #9e91b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #1d1130 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 28px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    header {
+      text-align: center;
+      max-width: 960px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--violet);
+      border: 1px solid var(--border);
+      background: rgba(182, 102, 255, 0.08);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #ff4b6e 0%, #f5eeff 50%, #c07dff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+    .player-card {
+      width: 100%;
+      max-width: 1040px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(182, 102, 255, 0.09);
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .acts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .dl-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    button:hover, .dl-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--violet);
+      background: rgba(182, 102, 255, 0.16);
+    }
+    button.active {
+      border-color: var(--crimson);
+      background: rgba(255, 51, 85, 0.2);
+      color: #fff;
+    }
+    .dl-btn {
+      background: linear-gradient(135deg, rgba(255, 51, 85, 0.25), rgba(182, 102, 255, 0.25));
+      border-color: rgba(255, 110, 140, 0.45);
+    }
+    .grid {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .char-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .char-card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot-void { width: 10px; height: 10px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
+    .dot-witch { width: 10px; height: 10px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 10px var(--violet); }
+    .char-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: #dfd4f5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Anime Sakuga Duel • 1280×720 30FPS • 132 BPM Synced Audio</div>
+    <h1>The Silent Void × The Umbral Witch</h1>
+    <p class="sub">Pertarungan di Reruntuhan Katedral Gotik — Koreografi 9 Babak dengan Impact Frame, Hit-Stop &amp; Spatial Sever</p>
+  </header>
+
+  <section class="player-card">
+    <video id="fightVideo" controls autoplay loop playsinline preload="auto">
+      <source src="silent_void_vs_umbral_witch.mp4" type="video/mp4" />
+      Browser kamu tidak mendukung pemutaran video MP4.
+    </video>
+    <div class="controls-bar">
+      <div class="acts" id="actButtons">
+        <button data-time="0">1. Cathedral Reveal</button>
+        <button data-time="2.2">2. Eye Lock</button>
+        <button data-time="4.2">3. Void Step &amp; Null Domain</button>
+        <button data-time="7.5">4. Top-Down Crater</button>
+        <button data-time="10.5">5. Umbral Eclipse</button>
+        <button data-time="13.8">6. Mid-Air Clash</button>
+        <button data-time="17.8">7. Spatial Sever</button>
+        <button data-time="21.9">8. Final Blitz</button>
+      </div>
+      <a class="dl-btn" href="silent_void_vs_umbral_witch.mp4" download>Download MP4</a>
+    </div>
+  </section>
+
+  <section class="grid">
+    <article class="char-card">
+      <h2><span class="dot-void"></span>The Silent Void</h2>
+      <p>Petarung berjubah merah tua dengan katana <strong>Silent Requiem</strong>. Mengandalkan kecepatan kilat, penghapusan suara, dan tebasan pemotong ruang.</p>
+      <div class="tags">
+        <span class="tag">Void Step</span>
+        <span class="tag">Null Domain</span>
+        <span class="tag">Sound Erasure</span>
+        <span class="tag">Spatial Sever</span>
+      </div>
+    </article>
+    <article class="char-card">
+      <h2><span class="dot-witch"></span>The Umbral Witch</h2>
+      <p>Penyihir berjubah ungu gelap bermata emas dengan gerhana hitam. Mengendalikan bayangan, lingkaran sihir, dan tangan kegelapan dari kehampaan.</p>
+      <div class="tags">
+        <span class="tag">Black Eclipse Orb</span>
+        <span class="tag">Shadow Hands</span>
+        <span class="tag">Umbral Circle</span>
+        <span class="tag">Violet Lightning</span>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    const video = document.getElementById('fightVideo');
+    const btns = Array.from(document.querySelectorAll('#actButtons button'));
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        video.currentTime = parseFloat(btn.dataset.time);
+        video.play();
+      });
+    });
+
+    video.addEventListener('timeupdate', () => {
+      const t = video.currentTime;
+      let activeIdx = 0;
+      btns.forEach((b, idx) => {
+        if (t >= parseFloat(b.dataset.time)) activeIdx = idx;
+      });
+      btns.forEach((b, idx) => b.classList.toggle('active', idx === activeIdx));
+    });
+  </script>
+</body>
+</html>
