@@ -169,15 +169,29 @@ a {
   background-color: var(--bg);
 }
 
-/* Subtle dark edge vignettes for seamless blend & crisp typography */
+/* Subtle dark edge vignettes for seamless #09090B blend & crisp typography */
 .scrolly__vignette {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(9, 9, 11, 0.58) 0%, rgba(9, 9, 11, 0) 20%, rgba(9, 9, 11, 0) 76%, rgba(9, 9, 11, 0.82) 100%),
-    radial-gradient(ellipse 80% 78% at 50% 50%, rgba(9, 9, 11, 0) 48%, rgba(9, 9, 11, 0.62) 100%);
+    linear-gradient(
+      180deg,
+      rgba(9, 9, 11, 0.72) 0%,
+      rgba(9, 9, 11, 0.25) 12%,
+      rgba(9, 9, 11, 0) 26%,
+      rgba(9, 9, 11, 0) 70%,
+      rgba(9, 9, 11, 0.52) 86%,
+      #09090b 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(9, 9, 11, 0.5) 0%,
+      rgba(9, 9, 11, 0) 16%,
+      rgba(9, 9, 11, 0) 84%,
+      rgba(9, 9, 11, 0.5) 100%
+    );
 }
 
 /* Overlay Layer */
@@ -493,25 +507,70 @@ a {
     align-items: flex-end;
     justify-content: center;
     text-align: center;
-    padding: 0 1.5rem clamp(3.25rem, 9vh, 5rem);
+    padding: 0 1.25rem calc(env(safe-area-inset-bottom, 0px) + clamp(1.75rem, 4.5vh, 2.75rem));
+  }
+
+  .beat__inner {
+    max-width: min(22rem, 92vw);
   }
 
   .beat--hero {
-    padding-bottom: clamp(2.5rem, 7vh, 4rem);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(1.5rem, 3.8vh, 2.35rem));
   }
 
   .beat--hero .beat__inner {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .beat__hero-title {
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
+    line-height: 1.06;
+  }
+
+  .beat__eyebrow {
+    font-size: 0.66rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .beat__title {
+    font-size: clamp(1.55rem, 6.4vw, 2.15rem);
+    line-height: 1.1;
   }
 
   .beat__desc {
-    max-width: 21rem;
+    max-width: 19rem;
+    margin-top: 0.5rem;
     margin-inline: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .scroll-hint {
+    gap: 0.4rem;
+  }
+
+  .scroll-hint__track {
+    height: 24px;
   }
 
   .scrolly__vignette {
     background:
-      linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0) 22%, rgba(9, 9, 11, 0) 60%, rgba(9, 9, 11, 0.9) 100%);
+      linear-gradient(
+        180deg,
+        rgba(9, 9, 11, 0.78) 0%,
+        rgba(9, 9, 11, 0.28) 12%,
+        rgba(9, 9, 11, 0) 26%,
+        rgba(9, 9, 11, 0) 62%,
+        rgba(9, 9, 11, 0.68) 80%,
+        #09090b 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(9, 9, 11, 0.42) 0%,
+        rgba(9, 9, 11, 0) 14%,
+        rgba(9, 9, 11, 0) 86%,
+        rgba(9, 9, 11, 0.42) 100%
+      );
   }
 
   .footer__inner {

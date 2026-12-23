@@ -63,6 +63,8 @@
     canvas.width = Math.round(viewW * dpr);
     canvas.height = Math.round(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
 
     // Force redraw on resize
     lastDrawnIndex = -1;
@@ -98,37 +100,20 @@
 
     const imgRatio = img.naturalWidth / img.naturalHeight;
     const viewRatio = viewW / viewH;
-    const isPortrait = viewW < viewH || viewRatio < 0.92;
 
+    // Always use centered full-bleed cover on both desktop and mobile/portrait
     let drawW;
     let drawH;
-    let drawX;
-    let drawY;
-
-    if (isPortrait) {
-      // Contain on portrait/mobile so the can stays completely intact & centered
-      if (viewRatio > imgRatio) {
-        drawH = viewH;
-        drawW = drawH * imgRatio;
-      } else {
-        drawW = viewW;
-        drawH = drawW / imgRatio;
-      }
-      drawX = (viewW - drawW) / 2;
-      // Nudge slightly upward on tall mobile screens to leave airy room for overlay text at bottom
-      drawY = (viewH - drawH) * 0.42;
+    if (viewRatio > imgRatio) {
+      drawW = viewW;
+      drawH = drawW / imgRatio;
     } else {
-      // Cover on desktop/landscape for full-bleed cinematic framing
-      if (viewRatio > imgRatio) {
-        drawW = viewW;
-        drawH = drawW / imgRatio;
-      } else {
-        drawH = viewH;
-        drawW = drawH * imgRatio;
-      }
-      drawX = (viewW - drawW) / 2;
-      drawY = (viewH - drawH) / 2;
+      drawH = viewH;
+      drawW = drawH * imgRatio;
     }
+
+    const drawX = (viewW - drawW) / 2;
+    const drawY = (viewH - drawH) / 2;
 
     ctx.drawImage(img, drawX, drawY, drawW, drawH);
   };
